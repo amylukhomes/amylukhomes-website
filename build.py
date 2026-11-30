@@ -109,7 +109,7 @@ AREAS = [
     ("Placer County", "Roseville, Rocklin & Lincoln"),
 ]
 
-# Portfolio page. Newest first. Copied from Amy's Zillow profile (Nov 2026).
+# Properties page. Newest first. Copied from Amy's Zillow profile (Nov 2026).
 #   status: "For Sale" (shows under Active Listings), "Pending", or "Sold"
 #   side:   "Buyer", "Seller", or "Buyer & Seller" (who Amy represented)
 #   note:   optional short line, e.g. an open house (remove it when it's over)
@@ -440,7 +440,7 @@ NAV = [
     ("about", "About", "about.html"),
     ("sell", "Sell", "sell.html"),
     ("buy", "Buy", "buy.html"),
-    ("portfolio", "Portfolio", "portfolio.html"),
+    ("properties", "Properties", "properties.html"),
     ("reviews", "Reviews", "testimonials.html"),
     ("contact", "Contact", "contact.html"),
 ]

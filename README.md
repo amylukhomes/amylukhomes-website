@@ -15,8 +15,8 @@ Preview locally: `python3 -m http.server 8765 --directory site` → http://local
 Set `SITE["form_endpoint"]` in `build.py` to a form service URL (e.g. Formspree) to receive
 submissions directly. Left blank, forms open a pre-filled email to Amy.
 
-## Portfolio
-Add or update homes in `PROPERTIES` in `build.py`; they appear on the Portfolio page (active listings and sold homes).
+## Properties
+Add or update homes in `PROPERTIES` in `build.py`; they appear on the Properties page (active listings and sold homes).
 
 ## Deploying
 Pushing to `main` auto-deploys `site/` to GitHub Pages via `.github/workflows/pages.yml`.
