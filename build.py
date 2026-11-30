@@ -38,7 +38,7 @@ SITE = {
     "city": "Davis",
     "state": "CA",
     "zip": "95618",
-    "dre": "02190627",  # verified on CA DRE public lookup (home page of old site had 02190267)
+    "dre": "02190627",  # confirmed by Amy
     "brokerage": "goodhome group | RE/MAX Gold",
     "broker_legal": "Norcal Gold Inc.",
     "broker_dre": "01215931",
