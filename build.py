@@ -128,7 +128,7 @@ AREAS = [
 # To add a sale: copy one line, paste it at the top of the Sold group, edit it.
 
 # Total homes sold shown on the site, including off-market sales not listed below.
-HOMES_SOLD = 25
+HOMES_SOLD = 26
 
 PROPERTIES = [
     # Active
