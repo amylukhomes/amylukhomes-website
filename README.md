@@ -20,4 +20,4 @@ Add entries to `PROPERTIES` in `build.py`; the Properties page joins the nav aut
 
 ## Deploying
 Pushing to `main` auto-deploys `site/` to GitHub Pages via `.github/workflows/pages.yml`.
-Remember to run `python3 build.py` and commit the regenerated `site/` before pushing.
+The workflow runs `python3 build.py` itself, so edits to `build.py` or `src/pages/` (including ones made in GitHub's web editor) go live on their own.
