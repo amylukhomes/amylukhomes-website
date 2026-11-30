@@ -132,7 +132,7 @@ HOMES_SOLD = 0
 
 PROPERTIES = [
     # Active
-    {"status": "For Sale", "address": "1254 Bray Dr", "city": "Woodland", "price": 625000, "beds": 3, "baths": 2, "sqft": 1587, "side": "Seller", "note": "Open house Sat, Dec 5 · 1–3pm"},
+    {"status": "For Sale", "address": "1254 Bray Dr", "city": "Woodland", "price": 625000, "beds": 3, "baths": 2, "sqft": 1587, "side": "Seller", "note": "Open house Sat, Dec 5 · 1–3pm", "link": "1254-bray-dr.html"},
     # Sold
     {"status": "Sold", "address": "1661 Spring St #433", "city": "Davis", "price": 605000, "beds": 2, "baths": 2, "sqft": 1431, "side": "Buyer"},
     {"status": "Sold", "address": "633 Fourness Dr", "city": "West Sacramento", "price": 405000, "beds": 3, "baths": 2, "sqft": 1264, "side": "Buyer"},
@@ -292,8 +292,9 @@ def listing_card(p):
     note = f'\n        <div class="note">{esc(p["note"])}</div>' if p.get("note") else ""
     if is_active:
         href = p.get("link") or "contact.html?intent=explore"
-        ext = ' target="_blank" rel="noopener"' if p.get("link") else ""
-        label = "View listing" if p.get("link") else "Ask about this home"
+        external = str(p.get("link", "")).startswith("http")
+        ext = ' target="_blank" rel="noopener"' if external else ""
+        label = ("View listing" if external else "View photos &amp; details") if p.get("link") else "Ask about this home"
         cta = f'\n        <a class="link-arrow" href="{esc(href)}"{ext}>{label} {icon("arrow")}</a>'
     else:
         cta = ""
@@ -422,6 +423,23 @@ def form(kind):
       </div>
     </form>
     {form_success("Thanks — let’s find your place")}
+  </div>'''
+
+    if kind == "tour":
+        p = "tour"
+        return f'''<div class="form-card tour-card">
+    <h3>Request a private tour</h3>
+    <form {form_attrs("Tour request: 1254 Bray Dr, Woodland")}>
+      <input type="hidden" name="property" value="1254 Bray Dr, Woodland, CA 95776">
+      <div class="form-grid">
+        {CONTACT_FIELDS.format(p=p)}
+        <div class="field full"><label for="tour-when">Preferred day &amp; time <span class="opt">(optional)</span></label><input id="tour-when" name="preferred_time" placeholder="e.g. Saturday afternoon"></div>
+        <div class="field full"><label for="tour-notes">Questions <span class="opt">(optional)</span></label><textarea id="tour-notes" name="notes" rows="3"></textarea></div>
+        <div class="full"><button class="btn btn-block" type="submit">Send request {icon("arrow")}</button>
+        <p class="form-note">Goes straight to Amy. Never shared or sold.</p></div>
+      </div>
+    </form>
+    {form_success("Thanks! I’ll be in touch to set up your tour")}
   </div>'''
 
     # general contact
