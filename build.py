@@ -54,7 +54,7 @@ SITE = {
     "google": "https://share.google/tj3liugtJJQZNDGvN",
     # Set to a form service URL (e.g. https://formspree.io/f/xxxx) to receive
     # submissions directly. Left blank, forms open a pre-filled email instead.
-    "form_endpoint": "",
+    "form_endpoint": "https://formspree.io/f/meagbvqg",
 }
 
 TESTIMONIALS = [

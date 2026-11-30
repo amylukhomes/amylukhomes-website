@@ -121,6 +121,10 @@
       e.preventDefault();
       if (!form.reportValidity()) return;
       var data = new FormData(form);
+      // Email subject for Formspree, e.g. "Home valuation request — Jane Doe"
+      var subj = (form.getAttribute("data-subject") || "Website inquiry") + (data.get("name") ? " — " + data.get("name") : "");
+      data.set("_subject", subj);
+      if (data.get("email")) data.set("_replyto", data.get("email"));
       var endpoint = form.getAttribute("data-endpoint");
       var btn = form.querySelector("[type=submit]");
       var done = function () {
