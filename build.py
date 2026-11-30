@@ -126,6 +126,10 @@ AREAS = [
 #   featured: True shows a sold home in "Recent sales" on the home page (up to 4;
 #           with none marked, the 4 newest show)
 # To add a sale: copy one line, paste it at the top of the Sold group, edit it.
+
+# Total homes sold shown on the site, including off-market sales not listed below.
+HOMES_SOLD = 25
+
 PROPERTIES = [
     # Active
     {"status": "For Sale", "address": "1254 Bray Dr", "city": "Woodland", "price": 625000, "beds": 3, "baths": 2, "sqft": 1587, "side": "Seller", "note": "Open house Sat, Dec 5 · 1–3pm"},
@@ -305,7 +309,7 @@ def portfolio(part):
         s = sold()
         volume = sum(p["price"] for p in s)
         cities = len({p["city"] for p in s})
-        items = [(str(len(s)), "Homes sold"), (money_short(volume), "In sales volume"),
+        items = [(str(HOMES_SOLD or len(s)), "Homes sold"), (money_short(volume), "In sales volume"),
                  (money_short(volume / len(s)), "Average sale price"), (str(cities), "Cities served")]
         return '<div class="stats reveal">' + "".join(
             f'<div class="stat"><strong>{v}</strong><span>{k}</span></div>' for v, k in items) + "</div>"
@@ -603,7 +607,7 @@ def render_tokens(text):
         if key == "slider": return testimonial_slider(None if arg in (None, "all") else arg)
         if key == "areas": return areas()
         if key == "portfolio": return portfolio(arg)
-        if key == "sold_count": return str(len(sold()))
+        if key == "sold_count": return str(HOMES_SOLD or len(sold()))
         if key == "form": return form(arg)
         if key in SITE: return esc(str(SITE[key]))
         raise KeyError(f"Unknown token {m.group(0)}")
