@@ -586,6 +586,15 @@ form.sent + .form-success { display: block; }
 .quotes-more { margin: 40px 0 0; }
 .quotes-band .link-arrow { color: #f1dfc4; }
 
+/* About: reviews from buyers / sellers */
+.review-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; }
+@media (max-width: 760px) { .review-split { grid-template-columns: 1fr; gap: 40px; } }
+.review-col h3 { font-size: 1.6rem; margin: 0; padding-bottom: 16px; border-bottom: 2px solid var(--gold); }
+.review-col figure { margin: 0; padding: 28px 0; }
+.review-col figure + figure { border-top: 1px solid var(--line); }
+.review-col blockquote { margin: 0; font-size: 1.08rem; line-height: 1.7; color: var(--ink-2); }
+.review-col figcaption { margin-top: 12px; font-weight: 700; color: var(--ink); }
+
 .empty-state {
   text-align: center; padding: clamp(48px, 7vw, 90px) 24px; border-radius: var(--radius-lg);
   border: 1px dashed rgba(31,27,23,.25); background: var(--cream); max-width: 760px; margin-inline: auto;
