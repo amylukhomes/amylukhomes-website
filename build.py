@@ -127,8 +127,8 @@ AREAS = [
 #           with none marked, the 4 newest show)
 # To add a sale: copy one line, paste it at the top of the Sold group, edit it.
 
-# Total homes sold shown on the site, including off-market sales not listed below.
-HOMES_SOLD = 26
+# Override for the "Homes sold" number. 0 = count the Sold homes listed below.
+HOMES_SOLD = 0
 
 PROPERTIES = [
     # Active
@@ -157,6 +157,10 @@ PROPERTIES = [
     {"status": "Sold", "address": "1805 Sander St", "city": "Woodland", "price": 640000, "beds": 4, "baths": 3, "sqft": 2587, "side": "Buyer"},
     {"status": "Sold", "address": "6551-6553 Driftwood St", "city": "Sacramento", "price": 760000, "type": "Duplex", "side": "Buyer"},
     {"status": "Sold", "address": "1170 Greene Ter", "city": "Davis", "price": 363500, "beds": 2, "baths": 2, "sqft": 954, "side": "Buyer"},
+    # Sales not shown on Zillow (add address and beds/baths/sqft when known)
+    {"status": "Sold", "address": "Davis home", "city": "Davis", "price": 985000, "side": "Buyer", "note": "Off-market sale"},
+    {"status": "Sold", "address": "Davis home", "city": "Davis", "price": 569000, "side": "Buyer"},
+    {"status": "Sold", "address": "Davis home", "city": "Davis", "price": 492000, "side": "Buyer"},
 ]
 
 # ---------------------------------------------------------------------------
