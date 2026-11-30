@@ -589,7 +589,9 @@ form.sent + .form-success { display: block; }
 /* About: reviews from buyers / sellers */
 /* Sell page */
 .sell-hero { background: #6f665c; color: #e8dfd3; padding: clamp(48px, 7vw, 80px) 0 clamp(64px, 8vw, 100px); scroll-margin-top: var(--header-h); }
-.sell-hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: clamp(40px, 6vw, 72px); align-items: center; }
+.sell-hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: clamp(40px, 6vw, 72px); align-items: start; }
+.sell-hero .wrap > div:first-child { padding-top: clamp(0px, 4vw, 56px); position: sticky; top: calc(var(--header-h) + 32px); }
+@media (max-width: 900px) { .sell-hero .wrap > div:first-child { position: static; padding-top: 0; } }
 @media (max-width: 900px) { .sell-hero .wrap { grid-template-columns: 1fr; } }
 .sell-hero h1 { color: #fff; margin: 18px 0 22px; }
 .sell-hero .lede { color: #e8dfd3; }
