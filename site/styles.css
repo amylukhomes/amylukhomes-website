@@ -551,7 +551,20 @@ form.sent + .form-success { display: block; }
   font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 6px 12px; border-radius: 99px;
 }
 .listing .price { font-family: var(--serif); font-size: 1.5rem; color: var(--ink); margin-bottom: 4px; }
-.listing .specs { display: flex; gap: 16px; font-size: .9rem; color: var(--muted); margin-top: 10px; }
+.listing .specs { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .9rem; color: var(--muted); margin-top: 12px; }
+.listing .card-body { padding: 24px 26px 26px; }
+.listing h3 { font-size: 1.12rem; margin: 6px 0 2px; }
+.listing .city { font-size: .95rem; color: var(--muted); }
+.listing-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.listing .pill {
+  font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  padding: 6px 12px; border-radius: 99px; background: var(--sand); color: var(--ink);
+}
+.listing.is-active .pill { background: var(--gold-deep); color: #fff; }
+.listing .side { font-size: .85rem; color: var(--muted); text-align: right; }
+.listing .note { margin-top: 16px; font-size: .92rem; font-weight: 600; color: var(--gold-deep); }
+.listing .link-arrow { margin-top: 18px; align-self: flex-start; }
+.listing.is-active { border: 1px solid rgba(125, 94, 62, .35); }
 .empty-state {
   text-align: center; padding: clamp(48px, 7vw, 90px) 24px; border-radius: var(--radius-lg);
   border: 1px dashed rgba(31,27,23,.25); background: var(--cream); max-width: 760px; margin-inline: auto;

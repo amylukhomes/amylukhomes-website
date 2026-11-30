@@ -109,12 +109,42 @@ AREAS = [
     ("Placer County", "Roseville, Rocklin & Lincoln"),
 ]
 
-# Add sold / represented homes here; the Properties page and nav link appear
-# automatically once this list has entries. Image paths are relative to site/.
-# {"address": "123 Example St", "city": "Davis", "status": "Sold",
-#  "price": "$850,000", "beds": 3, "baths": 2, "sqft": "1,650",
-#  "side": "Represented seller", "image": "assets/home-porch.webp"}
-PROPERTIES = []
+# Portfolio page. Newest first. Copied from Amy's Zillow profile (Nov 2026).
+#   status: "For Sale" (shows under Active Listings), "Pending", or "Sold"
+#   side:   "Buyer", "Seller", or "Buyer & Seller" (who Amy represented)
+#   note:   optional short line, e.g. an open house (remove it when it's over)
+#   image:  optional photo path relative to site/, e.g. "assets/1254-bray.webp"
+#           (only use photos you have the rights to)
+#   link:   optional URL, e.g. the Zillow page for an active listing
+# To add a sale: copy one line, paste it at the top of the Sold group, edit it.
+PROPERTIES = [
+    # Active
+    {"status": "For Sale", "address": "1254 Bray Dr", "city": "Woodland", "price": 625000, "beds": 3, "baths": 2, "sqft": 1587, "side": "Seller", "note": "Open house Sat, Dec 5 · 1–3pm"},
+    # Sold
+    {"status": "Sold", "address": "1661 Spring St #433", "city": "Davis", "price": 605000, "beds": 2, "baths": 2, "sqft": 1431, "side": "Buyer"},
+    {"status": "Sold", "address": "633 Fourness Dr", "city": "West Sacramento", "price": 405000, "beds": 3, "baths": 2, "sqft": 1264, "side": "Buyer"},
+    {"status": "Sold", "address": "816 Rosalind Ave", "city": "Yuba City", "price": 290000, "beds": 2, "baths": 1, "sqft": 976, "side": "Buyer"},
+    {"status": "Sold", "address": "1525 Griffith Dr", "city": "Woodland", "price": 660000, "beds": 5, "baths": 4, "sqft": 2713, "side": "Buyer"},
+    {"status": "Sold", "address": "1107 Greene Ter", "city": "Davis", "price": 479000, "beds": 3, "baths": 3, "sqft": 1205, "side": "Seller"},
+    {"status": "Sold", "address": "2750 Brentwood Pl", "city": "Davis", "price": 860000, "beds": 4, "baths": 2, "sqft": 1596, "side": "Buyer"},
+    {"status": "Sold", "address": "2000 Banks Pl", "city": "Woodland", "price": 660000, "beds": 3, "baths": 3, "sqft": 2119, "side": "Seller"},
+    {"status": "Sold", "address": "1569 Osborn Dr", "city": "Woodland", "price": 845000, "beds": 4, "baths": 4, "sqft": 3033, "side": "Buyer"},
+    {"status": "Sold", "address": "2021 Santos St", "city": "Woodland", "price": 760000, "beds": 4, "baths": 3, "sqft": 2282, "side": "Buyer"},
+    {"status": "Sold", "address": "1813 Shellhammer Dr", "city": "Woodland", "price": 687000, "beds": 4, "baths": 3, "sqft": 2443, "side": "Buyer"},
+    {"status": "Sold", "address": "2405 Temple Dr", "city": "Davis", "price": 660000, "beds": 3, "baths": 2, "sqft": 1475, "side": "Buyer"},
+    {"status": "Sold", "address": "2124 Miekle Ave", "city": "Woodland", "price": 850000, "beds": 4, "baths": 3, "sqft": 3004, "side": "Buyer"},
+    {"status": "Sold", "address": "3702 Miwok Pl", "city": "Davis", "price": 1022000, "beds": 4, "baths": 3, "sqft": 2751, "side": "Buyer"},
+    {"status": "Sold", "address": "3315 Laguna Ave", "city": "Davis", "price": 790000, "beds": 4, "baths": 2, "sqft": 1851, "side": "Buyer"},
+    {"status": "Sold", "address": "5879 Da Vinci Way", "city": "Sacramento", "price": 595000, "beds": 3, "baths": 2, "sqft": 2081, "side": "Seller"},
+    {"status": "Sold", "address": "4346 El Macero Dr", "city": "Davis", "price": 700000, "beds": 3, "baths": 2, "sqft": 1725, "side": "Buyer"},
+    {"status": "Sold", "address": "216 Cypress Dr", "city": "Woodland", "price": 639000, "beds": 4, "baths": 2, "sqft": 1808, "side": "Buyer"},
+    {"status": "Sold", "address": "1000 Berryessa Ln #224", "city": "Davis", "price": 716000, "beds": 3, "baths": 3, "sqft": 1761, "side": "Buyer"},
+    {"status": "Sold", "address": "3507 Koso St", "city": "Davis", "price": 799000, "beds": 3, "baths": 3, "sqft": 1892, "side": "Buyer"},
+    {"status": "Sold", "address": "313 Grafton St", "city": "Woodland", "price": 540000, "beds": 4, "baths": 2, "sqft": 1786, "side": "Seller"},
+    {"status": "Sold", "address": "1805 Sander St", "city": "Woodland", "price": 640000, "beds": 4, "baths": 3, "sqft": 2587, "side": "Buyer"},
+    {"status": "Sold", "address": "6551-6553 Driftwood St", "city": "Sacramento", "price": 760000, "type": "Duplex", "side": "Buyer"},
+    {"status": "Sold", "address": "1170 Greene Ter", "city": "Davis", "price": 363500, "beds": 2, "baths": 2, "sqft": 954, "side": "Buyer"},
+]
 
 # ---------------------------------------------------------------------------
 # Icons (inline SVG, 24x24, stroke = currentColor)
@@ -212,29 +242,73 @@ def areas():
     ) + "\n  </div>"
 
 
-def listings():
-    if not PROPERTIES:
+def money(n):
+    return f"${n:,.0f}" if isinstance(n, (int, float)) else str(n)
+
+
+def money_short(n):
+    return f"${n / 1_000_000:.1f}M" if n >= 1_000_000 else f"${n / 1000:.0f}K"
+
+
+def sold():
+    return [p for p in PROPERTIES if p.get("status", "Sold") == "Sold"]
+
+
+def active():
+    return [p for p in PROPERTIES if p.get("status", "Sold") != "Sold"]
+
+
+def listing_card(p):
+    is_active = p.get("status", "Sold") != "Sold"
+    side = {"Buyer": "Represented buyer", "Seller": "Represented seller",
+            "Buyer & Seller": "Represented buyer & seller"}.get(p.get("side"), p.get("side", ""))
+    parts = []
+    if p.get("type"): parts.append(esc(p["type"]))
+    if p.get("beds"): parts.append(f'{p["beds"]} bd')
+    if p.get("baths"): parts.append(f'{p["baths"]} ba')
+    if p.get("sqft"): parts.append(f'{p["sqft"]:,} sq ft' if isinstance(p["sqft"], int) else f'{esc(p["sqft"])} sq ft')
+    specs = "".join(f"<span>{s}</span>" for s in parts)
+    img = (f'\n      <div class="card-img"><img src="{esc(p["image"])}" alt="{esc(p["address"])}, '
+           f'{esc(p["city"])}" loading="lazy"></div>') if p.get("image") else ""
+    note = f'\n        <div class="note">{esc(p["note"])}</div>' if p.get("note") else ""
+    if is_active:
+        href = p.get("link") or "contact.html?intent=explore"
+        ext = ' target="_blank" rel="noopener"' if p.get("link") else ""
+        label = "View listing" if p.get("link") else "Ask about this home"
+        cta = f'\n        <a class="link-arrow" href="{esc(href)}"{ext}>{label} {icon("arrow")}</a>'
+    else:
+        cta = ""
+    return f'''    <article class="card listing{" is-active" if is_active else ""} reveal">{img}
+      <div class="card-body">
+        <div class="listing-top"><span class="pill">{esc(p.get("status", "Sold"))}</span><span class="side">{esc(side)}</span></div>
+        <div class="price">{money(p.get("price", ""))}</div>
+        <h3>{esc(p["address"])}</h3>
+        <div class="city">{esc(p["city"])}, CA</div>
+        <div class="specs">{specs}</div>{note}{cta}
+      </div>
+    </article>'''
+
+
+def portfolio(part):
+    if part == "stats":
+        s = sold()
+        volume = sum(p["price"] for p in s)
+        cities = len({p["city"] for p in s})
+        items = [(str(len(s)), "Homes sold"), (money_short(volume), "In sales volume"),
+                 (money_short(volume / len(s)), "Average sale price"), (str(cities), "Cities served")]
+        return '<div class="stats reveal">' + "".join(
+            f'<div class="stat"><strong>{v}</strong><span>{k}</span></div>' for v, k in items) + "</div>"
+    homes = active() if part == "active" else sold()
+    if not homes:
         return f'''<div class="empty-state reveal">
     <div class="feature-icon">{icon("home")}</div>
-    <h3>Recent sales are on their way</h3>
-    <p class="muted">I’m putting together a gallery of homes I’ve helped clients buy and sell. In the meantime,
-    I’m happy to walk you through recent sales in any neighborhood you’re curious about.</p>
+    <h3>No active listings right now</h3>
+    <p class="muted">New listings are on the way. Thinking about selling? I’d love to help you prepare.</p>
     <div class="hero-actions" style="justify-content:center;margin-top:26px">
-      <a class="btn" href="contact.html?intent=explore">Ask about recent sales {icon("arrow")}</a>
+      <a class="btn" href="sell.html#valuation">Get a home valuation {icon("arrow")}</a>
     </div>
   </div>'''
-    cards = []
-    for p in PROPERTIES:
-        cards.append(f'''    <article class="card listing reveal">
-      <div class="card-img"><img src="{esc(p["image"])}" alt="{esc(p["address"])}, {esc(p["city"])}" loading="lazy"><span class="status">{esc(p.get("status", "Sold"))}</span></div>
-      <div class="card-body">
-        <div class="price">{esc(p.get("price", ""))}</div>
-        <h3 style="font-size:1.15rem">{esc(p["address"])}, {esc(p["city"])}</h3>
-        <p class="muted" style="margin:0">{esc(p.get("side", ""))}</p>
-        <div class="specs"><span>{p.get("beds", "")} bd</span><span>{p.get("baths", "")} ba</span><span>{esc(str(p.get("sqft", "")))} sq ft</span></div>
-      </div>
-    </article>''')
-    return '<div class="listings">\n' + "\n".join(cards) + "\n  </div>"
+    return '<div class="listings">\n' + "\n".join(listing_card(p) for p in homes) + "\n  </div>"
 
 
 def form_attrs(subject):
@@ -347,14 +421,14 @@ NAV = [
     ("about", "About", "about.html"),
     ("sell", "Sell", "sell.html"),
     ("buy", "Buy", "buy.html"),
-    ("properties", "Properties", "properties.html"),
+    ("portfolio", "Portfolio", "portfolio.html"),
     ("reviews", "Reviews", "testimonials.html"),
     ("contact", "Contact", "contact.html"),
 ]
 
 
 def nav_items():
-    return [n for n in NAV if n[0] != "properties" or PROPERTIES]
+    return NAV
 
 
 def header(active):
@@ -502,7 +576,7 @@ def render_tokens(text):
         if key == "reviews": return reviews(arg or "all")
         if key == "slider": return testimonial_slider(None if arg in (None, "all") else arg)
         if key == "areas": return areas()
-        if key == "listings": return listings()
+        if key == "portfolio": return portfolio(arg)
         if key == "form": return form(arg)
         if key in SITE: return esc(str(SITE[key]))
         raise KeyError(f"Unknown token {m.group(0)}")
@@ -526,7 +600,7 @@ def main():
         out = OUT / f"{meta['slug']}.html"
         out.write_text(page(meta, render_tokens(body)), encoding="utf-8")
         built.append(meta["slug"])
-    pages = [s for s in built if s != "404" and (s != "properties" or PROPERTIES)]
+    pages = [s for s in built if s != "404"]
     urls = "\n".join(
         f"  <url><loc>{SITE['url']}{'/' if s == 'index' else '/' + s + '.html'}</loc></url>" for s in pages
     )
