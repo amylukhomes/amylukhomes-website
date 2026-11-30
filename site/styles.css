@@ -587,6 +587,30 @@ form.sent + .form-success { display: block; }
 .quotes-band .link-arrow { color: #f1dfc4; }
 
 /* About: reviews from buyers / sellers */
+/* Sell page */
+.sell-hero { background: #6f665c; color: #e8dfd3; padding: clamp(48px, 7vw, 80px) 0 clamp(64px, 8vw, 100px); scroll-margin-top: var(--header-h); }
+.sell-hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: clamp(40px, 6vw, 72px); align-items: center; }
+@media (max-width: 900px) { .sell-hero .wrap { grid-template-columns: 1fr; } }
+.sell-hero h1 { color: #fff; margin: 18px 0 22px; }
+.sell-hero .lede { color: #e8dfd3; }
+.sell-stats { display: flex; flex-wrap: wrap; gap: 36px; margin-top: 32px; font-size: .95rem; }
+.sell-stats strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 2.1rem; color: #fff; line-height: 1.2; }
+.sell-call { margin-top: 28px; }
+.sell-call a { color: #fff; font-weight: 700; }
+.sell-hero .form-card .btn { --bg: #a7a094; --bd: #a7a094; --fg: var(--ink); }
+.sell-hero .form-card .btn:hover { --bg: #8f877b; --bd: #8f877b; --fg: #fff; }
+.sell-why { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 64px); align-items: start; }
+@media (max-width: 860px) { .sell-why { grid-template-columns: 1fr; } }
+.sell-why h2 { margin: 14px 0 20px; }
+.sell-why-quotes { display: grid; gap: 20px; }
+.sell-why-quotes figure { margin: 0; background: var(--sand); border-radius: var(--radius-lg); padding: 30px; }
+.sell-why-quotes blockquote { margin: 0; font-family: var(--serif); font-size: 1.25rem; line-height: 1.55; color: var(--ink); }
+.sell-why-quotes figcaption { margin-top: 14px; font-weight: 700; color: var(--gold-deep); }
+.sell-services { background: #e6cfae; }
+.sell-services .step { border-color: rgba(31,27,23,.15); }
+.sell-services .step p { color: var(--ink-2); }
+.sell-included-img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--radius-lg); }
+
 /* About page */
 .about-hero { padding: clamp(48px, 7vw, 90px) 0 clamp(56px, 8vw, 100px); }
 .about-hero .wrap { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 96px); align-items: center; }

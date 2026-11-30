@@ -3,24 +3,37 @@ title: Sell Your Home in Davis & Woodland | Amy Luk Homes
 description: Strategic pricing, professional marketing and careful offer review. Request a free home valuation (CMA) from Davis REALTOR® Amy Luk.
 nav: sell
 -->
-<section class="page-hero hero-split">
+<section class="sell-hero" id="valuation">
   <div class="wrap">
     <div class="reveal">
-      <div class="eyebrow">Selling with Amy</div>
-      <h1>A clear, strategic path to selling your home</h1>
-      <p class="lede">Research-backed pricing, marketing that shows off what makes your home special, and hands-on guidance from the first consultation through closing.</p>
-      <div class="hero-actions">
-        <a class="btn" href="#valuation">Get a free home valuation {{icon:arrow}}</a>
-        <a class="btn btn-outline" href="tel:{{phone_href}}">{{icon:phone}} Call Amy</a>
+      <div class="eyebrow light">Selling with Amy</div>
+      <h1>What’s your home worth today?</h1>
+      <p class="lede">Get a free, no-obligation Comparative Market Analysis — based on recent sales, current competition, and what makes your home unique.</p>
+      <div class="sell-stats">
+        <div><strong>5.0 ★</strong>25+ reviews</div>
+        <div><strong>1 : 1</strong>Every sale, personally</div>
       </div>
+      <p class="sell-call">Prefer to talk? Call or text <a href="tel:{{phone_href}}">{{phone}}</a></p>
     </div>
-    <div class="hero-img reveal reveal-d2">
-      <img src="assets/amy-sell.webp" alt="Amy Luk working on a laptop in a bright living room" width="768" height="1024">
+    <div class="reveal reveal-d1">{{form:valuation}}</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap sell-why">
+    <div class="reveal">
+      <div class="eyebrow">Why sellers choose me</div>
+      <h2>Especially helpful if you’re selling from out of the area</h2>
+      <p>Settling an estate, relocating, or short on time? I coordinate every vendor and every step, and keep you updated so nothing falls through the cracks.</p>
+    </div>
+    <div class="sell-why-quotes reveal reveal-d1">
+      <figure><blockquote>“She is an exceptional realtor who handled all aspects of the sale of my mother’s home, from repairs to staging to closing.”</blockquote><figcaption>Elizabeth A. · Home seller</figcaption></figure>
+      <figure><blockquote>“There were some challenges along the way, but she really stayed on top of everything.”</blockquote><figcaption>Andrew B. · Home seller</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="section bg-sand">
+<section class="section sell-services">
   <div class="wrap">
     <div class="section-head reveal">
       <div class="eyebrow">My seller services</div>
@@ -57,12 +70,10 @@ nav: sell
   </div>
 </section>
 
-<section class="section">
+<section class="section bg-sand">
   <div class="wrap split">
-    <div class="collage reveal">
-      <img src="assets/sell-element.webp" alt="Bright, neutral living room with large windows" loading="lazy">
-      <img src="assets/home-porch.webp" alt="Two-story home with a covered porch" loading="lazy">
-      <img src="assets/home-sunset.webp" alt="Neighborhood view at sunset" loading="lazy">
+    <div class="reveal">
+      <img class="sell-included-img" src="assets/sell-element.webp" alt="Bright, neutral living room with large windows" loading="lazy">
     </div>
     <div class="reveal reveal-d2">
       <div class="eyebrow">What’s included</div>
@@ -80,31 +91,5 @@ nav: sell
       </ul>
       <a class="btn" href="#valuation">Request a home consultation {{icon:arrow}}</a>
     </div>
-  </div>
-</section>
-
-<section class="section bg-sand">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div class="eyebrow">From sellers</div>
-      <h2>What sellers say</h2>
-    </div>
-    {{reviews:seller}}
-    <p class="mt-1"><a class="link-arrow" href="testimonials.html">See all reviews {{icon:arrow}}</a></p>
-  </div>
-</section>
-
-<section class="section bg-dark" id="valuation">
-  <div class="wrap split">
-    <div class="reveal on-dark">
-      <div class="eyebrow light">Free home valuation</div>
-      <h2>Curious what your home could sell for?</h2>
-      <p class="lede" style="color:rgba(255,255,255,.8)">Request a complimentary Comparative Market Analysis for a personalized look at your home’s value in today’s market.</p>
-      <ul class="contact-list" style="max-width:420px">
-        <li><a href="tel:{{phone_href}}"><span class="ic">{{icon:phone}}</span><span><small>Call or text</small><strong>{{phone}}</strong></span></a></li>
-        <li><a href="mailto:{{email}}"><span class="ic">{{icon:mail}}</span><span><small>Email</small><strong>{{email}}</strong></span></a></li>
-      </ul>
-    </div>
-    <div class="reveal reveal-d2">{{form:valuation}}</div>
   </div>
 </section>
