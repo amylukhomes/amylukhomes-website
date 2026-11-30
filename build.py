@@ -262,6 +262,8 @@ def listing_card(p):
     is_active = p.get("status", "Sold") != "Sold"
     side = {"Buyer": "Represented buyer", "Seller": "Represented seller",
             "Buyer & Seller": "Represented buyer & seller"}.get(p.get("side"), p.get("side", ""))
+    if is_active and p.get("side") == "Seller":
+        side = "Listed by Amy"
     parts = []
     if p.get("type"): parts.append(esc(p["type"]))
     if p.get("beds"): parts.append(f'{p["beds"]} bd')
