@@ -305,7 +305,7 @@ def portfolio(part):
     if part == "featured":
         picks = [p for p in sold() if p.get("featured")] or sold()[:4]
         cards = []
-        for p in picks[:4]:
+        for p in sorted(picks[:4], key=lambda h: -h["price"]):
             specs = " · ".join(s for s in [
                 f'{p["beds"]} bd' if p.get("beds") else p.get("type", ""),
                 f'{p["baths"]} ba' if p.get("baths") else "",
