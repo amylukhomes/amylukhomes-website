@@ -1,0 +1,541 @@
+#!/usr/bin/env python3
+"""
+Static site builder for Amy Luk Homes.
+
+    python3 build.py          # writes site/*.html from src/pages/*.html
+
+Edit SITE / TESTIMONIALS / AREAS / PROPERTIES below to update content everywhere.
+Pages live in src/pages; each starts with a small header block:
+
+    <!--
+    title: Page title
+    description: Meta description
+    nav: about
+    -->
+
+and may use tokens like {{phone}}, {{icon:arrow}}, {{reviews:seller}}, {{form:valuation}}.
+"""
+import html
+import re
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+SRC = ROOT / "src" / "pages"
+OUT = ROOT / "site"
+
+# ---------------------------------------------------------------------------
+# Content
+# ---------------------------------------------------------------------------
+SITE = {
+    "name": "Amy Luk",
+    "brand": "Amy Luk Homes",
+    "url": "https://amylukhomes.com",
+    "phone": "626-383-2720",
+    "phone_href": "+16263832720",
+    "email": "amylukhomes@gmail.com",
+    "street": "334 Madson Place",
+    "city": "Davis",
+    "state": "CA",
+    "zip": "95618",
+    "dre": "02190627",  # verified on CA DRE public lookup (home page of old site had 02190267)
+    "brokerage": "goodhome group | RE/MAX Gold",
+    "broker_legal": "Norcal Gold Inc.",
+    "broker_dre": "01215931",
+    "instagram": "https://www.instagram.com/amylukrealestate/",
+    "tiktok": "https://www.tiktok.com/@amylukrealestate",
+    "google": "https://share.google/tj3liugtJJQZNDGvN",
+    # Set to a form service URL (e.g. https://formspree.io/f/xxxx) to receive
+    # submissions directly. Left blank, forms open a pre-filled email instead.
+    "form_endpoint": "",
+}
+
+TESTIMONIALS = [
+    {
+        "name": "Barnali B.", "role": "buyer", "label": "Home buyer", "stars": True,
+        "text": "It was a pleasure to work with Amy in buying our new house. She is knowledgeable, energetic, "
+                "enthusiastic and very easy to work with. She went above and beyond to make sure we can close "
+                "our house on time and have a smooth move to our new house. She also helped us with referrals "
+                "for minor works we needed. I would definitely recommend her to any of my friends who needs "
+                "help in buying/selling properties.",
+        "pull": "She went above and beyond to make sure we could close on time and have a smooth move to our new house.",
+    },
+    {
+        "name": "Elizabeth A.", "role": "seller", "label": "Home seller", "stars": False,
+        "text": "Hire Amy. I can’t make it any more straightforward than that. She just closed my mother’s home "
+                "and was a great partner and knowledgeable professional throughout. As I don’t live in Davis, "
+                "she took care of everything really — arranging to have the home cleaned, repaired, inspected, "
+                "staged, shown, and finally sold! She understood the complexities around the sale’s financing "
+                "and the city’s many requirements, she was transparent and expedient in decision-making, and "
+                "her personality (calm, approachable, and pragmatic) made a hard thing so much easier to do. "
+                "I’m indebted to her and can’t recommend her highly enough.",
+        "pull": "As I don’t live in Davis, she took care of everything — arranging to have the home cleaned, "
+                "repaired, inspected, staged, shown, and finally sold!",
+    },
+    {
+        "name": "Joey & Linli", "role": "buyer", "label": "First-time home buyers", "stars": True,
+        "text": "We had an excellent experience working with Amy Luk and would highly recommend her. My wife and "
+                "I were first-time homebuyers, and Amy made the entire process smooth and much less stressful. "
+                "She was consistently responsive, organized, and proactive — answering our questions quickly, "
+                "explaining each step clearly, and helping us make informed decisions without pressure…",
+        "pull": "We were first-time homebuyers, and Amy made the entire process smooth and much less stressful.",
+    },
+    {
+        "name": "Andrew B.", "role": "seller", "label": "Home seller", "stars": False,
+        "text": "I had a great experience selling my home with Amy. She was professional, responsive, and very "
+                "knowledgeable. There were some challenges along the way, but she really stayed on top of "
+                "everything to get answers and resolve any issues that came up. We were even able to close "
+                "earlier than expected. I truly appreciate her hard work and would highly recommend her to "
+                "anyone looking to sell their home.",
+        "pull": "There were some challenges along the way, but she stayed on top of everything — we even closed earlier than expected.",
+    },
+    {
+        "name": "Dan Z.", "role": "buyer", "label": "Home buyer", "stars": True,
+        "text": "I cannot praise Amy enough for being such a wonderful agent to work with. Throughout the entire "
+                "process, Amy worked hard to keep us well informed, worked seamlessly with everyone involved in "
+                "the process and was so kind and easy to work with the entire time. She is an excellent "
+                "communicator, extremely knowledgeable and resourceful with an eye for detail and went the extra "
+                "mile with some last-minute painting touchups needed in the property we purchased…",
+        "pull": "An excellent communicator, extremely knowledgeable and resourceful with an eye for detail.",
+    },
+]
+
+AREAS = [
+    ("Davis", "Greenbelts, bike paths & UC Davis"),
+    ("Woodland", "Historic downtown & tree-lined streets"),
+    ("Yolo County", "West Sacramento, Winters & beyond"),
+    ("Sacramento County", "Sacramento, Elk Grove & surrounding areas"),
+    ("Solano County", "Dixon, Vacaville & Fairfield"),
+    ("Placer County", "Roseville, Rocklin & Lincoln"),
+]
+
+# Add sold / represented homes here; the Properties page and nav link appear
+# automatically once this list has entries. Image paths are relative to site/.
+# {"address": "123 Example St", "city": "Davis", "status": "Sold",
+#  "price": "$850,000", "beds": 3, "baths": 2, "sqft": "1,650",
+#  "side": "Represented seller", "image": "assets/home-porch.webp"}
+PROPERTIES = []
+
+# ---------------------------------------------------------------------------
+# Icons (inline SVG, 24x24, stroke = currentColor)
+# ---------------------------------------------------------------------------
+_S = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"'
+ICONS = {
+    "arrow": f'<svg {_S}><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    "arrow-left": f'<svg {_S}><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+    "phone": f'<svg {_S}><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+    "chat": f'<svg {_S}><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
+    "mail": f'<svg {_S}><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+    "pin": f'<svg {_S}><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
+    "home": f'<svg {_S}><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
+    "key": f'<svg {_S}><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3M14 9l2 2"/></svg>',
+    "compass": f'<svg {_S}><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>',
+    "search": f'<svg {_S}><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+    "chart": f'<svg {_S}><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+    "message": f'<svg {_S}><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>',
+    "shield": f'<svg {_S}><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>',
+    "check": f'<svg {_S}><path d="m5 12 5 5 9-10"/></svg>',
+    "camera": f'<svg {_S}><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+    "doc": f'<svg {_S}><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>',
+    "heart": f'<svg {_S}><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+    "play": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+    "instagram": f'<svg {_S}><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>',
+    "tiktok": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.6 3.7 3.9 3.9v3.1c-1.4.1-2.7-.3-3.9-1.1v6.2c0 4.3-4.6 6.9-8.3 4.8-3.6-2-3.6-7.3.1-9.2 1-.5 2.2-.7 3.3-.5v3.3c-.5-.2-1-.2-1.5-.1-1.6.4-2.1 2.4-.9 3.5 1.3 1.1 3.3.3 3.3-1.5V3z"/></svg>',
+    "google": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 10.2H12v3.9h5.5c-.5 2.5-2.6 4-5.5 4a6.1 6.1 0 1 1 3.9-10.8l2.9-2.8A10 10 0 1 0 12 22c5.5 0 9.9-3.9 9.9-10 0-.6 0-1.2-.3-1.8z"/></svg>',
+    "eho": f'<svg {_S}><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M9 13h6M9 16h6"/></svg>',
+}
+
+
+def icon(name):
+    return ICONS[name]
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+# ---------------------------------------------------------------------------
+# Components
+# ---------------------------------------------------------------------------
+def initials(name):
+    parts = [p for p in re.split(r"[\s&]+", name) if p and p[0].isalpha()]
+    return "".join(p[0] for p in parts[:2]).upper()
+
+
+def stars(t):
+    return '<div class="stars" aria-label="5 out of 5 stars">★★★★★</div>' if t.get("stars") else ""
+
+
+def testimonial_slider(role=None):
+    items = [t for t in TESTIMONIALS if role in (None, t["role"])]
+    slides = "\n".join(
+        f'''      <figure class="slide" role="group" aria-roledescription="slide" aria-label="{i + 1} of {len(items)}">
+        <div class="quote-mark" aria-hidden="true">“</div>
+        <blockquote>{esc(t["pull"])}</blockquote>
+        <figcaption class="cite"><strong>{esc(t["name"])}</strong><span>{esc(t["label"])}</span></figcaption>
+      </figure>'''
+        for i, t in enumerate(items)
+    )
+    return f'''<div class="slider" data-slider aria-roledescription="carousel" aria-label="Client reviews">
+    <div class="slides" aria-live="polite">
+{slides}
+    </div>
+    <div class="slider-nav">
+      <button class="slider-btn" type="button" data-prev aria-label="Previous review">{icon("arrow-left")}</button>
+      <div class="dots"></div>
+      <button class="slider-btn" type="button" data-next aria-label="Next review">{icon("arrow")}</button>
+    </div>
+  </div>'''
+
+
+def reviews(role="all"):
+    items = [t for t in TESTIMONIALS if role == "all" or t["role"] == role]
+    cards = "\n".join(
+        f'''    <article class="review reveal">
+      {stars(t)}
+      <blockquote>{esc(t["text"])}</blockquote>
+      <footer>
+        <div class="avatar" aria-hidden="true">{initials(t["name"])}</div>
+        <div><strong>{esc(t["name"])}</strong><span>{esc(t["label"])}</span></div>
+        <span class="tag">{"Bought" if t["role"] == "buyer" else "Sold"}</span>
+      </footer>
+    </article>'''
+        for t in items
+    )
+    return f'<div class="reviews">\n{cards}\n  </div>'
+
+
+def areas():
+    return '<div class="areas">\n' + "\n".join(
+        f'    <div class="area reveal">{icon("pin")}<div><strong>{esc(n)}</strong><span>{esc(d)}</span></div></div>'
+        for n, d in AREAS
+    ) + "\n  </div>"
+
+
+def listings():
+    if not PROPERTIES:
+        return f'''<div class="empty-state reveal">
+    <div class="feature-icon">{icon("home")}</div>
+    <h3>Recent sales are on their way</h3>
+    <p class="muted">I’m putting together a gallery of homes I’ve helped clients buy and sell. In the meantime,
+    I’m happy to walk you through recent sales in any neighborhood you’re curious about.</p>
+    <div class="hero-actions" style="justify-content:center;margin-top:26px">
+      <a class="btn" href="contact.html?intent=explore">Ask about recent sales {icon("arrow")}</a>
+    </div>
+  </div>'''
+    cards = []
+    for p in PROPERTIES:
+        cards.append(f'''    <article class="card listing reveal">
+      <div class="card-img"><img src="{esc(p["image"])}" alt="{esc(p["address"])}, {esc(p["city"])}" loading="lazy"><span class="status">{esc(p.get("status", "Sold"))}</span></div>
+      <div class="card-body">
+        <div class="price">{esc(p.get("price", ""))}</div>
+        <h3 style="font-size:1.15rem">{esc(p["address"])}, {esc(p["city"])}</h3>
+        <p class="muted" style="margin:0">{esc(p.get("side", ""))}</p>
+        <div class="specs"><span>{p.get("beds", "")} bd</span><span>{p.get("baths", "")} ba</span><span>{esc(str(p.get("sqft", "")))} sq ft</span></div>
+      </div>
+    </article>''')
+    return '<div class="listings">\n' + "\n".join(cards) + "\n  </div>"
+
+
+def form_attrs(subject):
+    ep = SITE["form_endpoint"]
+    a = f'data-lead-form data-email="{SITE["email"]}" data-subject="{esc(subject)}"'
+    if ep:
+        a += f' data-endpoint="{esc(ep)}" action="{esc(ep)}" method="POST"'
+    return a
+
+
+def form_success(title):
+    extra = ("Your email app should have opened with your details filled in — just press send."
+             if not SITE["form_endpoint"] else "I’ll be in touch shortly, usually within one business day.")
+    return f'''<div class="form-success" role="status">
+      <div class="check">{icon("check")}</div>
+      <h3>{esc(title)}</h3>
+      <p class="muted">{extra} Prefer to talk? Call or text <a href="tel:{SITE["phone_href"]}">{SITE["phone"]}</a>.</p>
+    </div>'''
+
+
+CONTACT_FIELDS = '''<div class="field"><label for="{p}-name">Name</label><input id="{p}-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="{p}-email">Email</label><input id="{p}-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field full"><label for="{p}-phone">Phone <span class="opt">(optional)</span></label><input id="{p}-phone" name="phone" type="tel" autocomplete="tel"></div>'''
+
+TIMELINE = '''<select id="{p}-timeline" name="timeline">
+            <option value="">Select…</option><option>As soon as possible</option><option>1–3 months</option>
+            <option>3–6 months</option><option>6+ months</option><option>Just exploring</option>
+          </select>'''
+
+
+def form(kind):
+    if kind == "valuation":
+        p = "val"
+        return f'''<div class="form-card">
+    <h3>Request your free home valuation</h3>
+    <p>A personalized Comparative Market Analysis based on recent sales, current competition, and your home’s unique features. No obligation.</p>
+    <form {form_attrs("Home valuation request")}>
+      <div class="form-grid">
+        <div class="field full"><label for="val-address">Property address</label><input id="val-address" name="property_address" autocomplete="street-address" required></div>
+        <div class="field"><label for="val-city">City</label><input id="val-city" name="city" autocomplete="address-level2" value="Davis"></div>
+        <div class="field"><label for="val-timeline">When are you thinking of selling?</label>{TIMELINE.format(p=p)}</div>
+        <div class="field"><label for="val-beds">Bedrooms <span class="opt">(optional)</span></label><input id="val-beds" name="bedrooms" inputmode="numeric"></div>
+        <div class="field"><label for="val-baths">Bathrooms <span class="opt">(optional)</span></label><input id="val-baths" name="bathrooms" inputmode="decimal"></div>
+        {CONTACT_FIELDS.format(p=p)}
+        <div class="field full"><label for="val-notes">Anything I should know? <span class="opt">(optional)</span></label><textarea id="val-notes" name="notes" placeholder="Recent upgrades, questions, timing…"></textarea></div>
+        <div class="full"><button class="btn btn-block" type="submit">Request my valuation {icon("arrow")}</button>
+        <p class="form-note">Your information is only used to respond to your request — never shared or sold.</p></div>
+      </div>
+    </form>
+    {form_success("Thank you — your request is on its way")}
+  </div>'''
+
+    if kind == "buyer":
+        p = "buy"
+        area_chips = "".join(
+            f'<label><input type="checkbox" name="areas" value="{esc(n)}"><span>{esc(n)}</span></label>'
+            for n in ["Davis", "Woodland", "West Sacramento", "Sacramento", "Dixon / Solano", "Not sure yet"]
+        )
+        return f'''<div class="form-card">
+    <h3>Tell me what you’re looking for</h3>
+    <p>Share a few details and I’ll follow up with next steps — and homes that actually fit.</p>
+    <form {form_attrs("Home search")}>
+      <div class="form-grid">
+        <fieldset class="field full"><legend>Areas you’re considering</legend><div class="chips">{area_chips}</div></fieldset>
+        <div class="field"><label for="buy-budget">Budget</label>
+          <select id="buy-budget" name="budget"><option value="">Select…</option><option>Under $500k</option><option>$500k – $750k</option>
+          <option>$750k – $1M</option><option>$1M – $1.5M</option><option>$1.5M+</option><option>Not sure yet</option></select></div>
+        <div class="field"><label for="buy-timeline">Timeline</label>{TIMELINE.format(p=p)}</div>
+        <div class="field"><label for="buy-beds">Bedrooms</label>
+          <select id="buy-beds" name="bedrooms"><option value="">Select…</option><option>1+</option><option>2+</option><option>3+</option><option>4+</option><option>5+</option></select></div>
+        <div class="field"><label for="buy-financing">Financing</label>
+          <select id="buy-financing" name="financing"><option value="">Select…</option><option>Pre-approved</option><option>Not yet pre-approved</option><option>Paying cash</option></select></div>
+        {CONTACT_FIELDS.format(p=p)}
+        <div class="field full"><label for="buy-notes">Must-haves &amp; nice-to-haves <span class="opt">(optional)</span></label><textarea id="buy-notes" name="notes" placeholder="Yard, home office, near a greenbelt, school priorities, commute…"></textarea></div>
+        <div class="full"><button class="btn btn-block" type="submit">Start my search {icon("arrow")}</button>
+        <p class="form-note">Your information is only used to respond to you — never shared or sold.</p></div>
+      </div>
+    </form>
+    {form_success("Thanks — let’s find your place")}
+  </div>'''
+
+    # general contact
+    p = "c"
+    intents = "".join(
+        f'<label><input type="radio" name="looking_to" value="{v}"{" required" if i == 0 else ""}><span>{l}</span></label>'
+        for i, (v, l) in enumerate([("buy", "Buy"), ("sell", "Sell"), ("buy-and-sell", "Buy &amp; sell"), ("explore", "Just exploring")])
+    )
+    return f'''<div class="form-card">
+    <h3>Send a message</h3>
+    <p>I personally read every message and typically reply within one business day.</p>
+    <form {form_attrs("Website inquiry")}>
+      <div class="form-grid">
+        <fieldset class="field full"><legend>I’m looking to…</legend><div class="chips">{intents}</div></fieldset>
+        {CONTACT_FIELDS.format(p=p)}
+        <div class="field full"><label for="c-timeline">Timeline <span class="opt">(optional)</span></label>{TIMELINE.format(p=p)}</div>
+        <div class="field full"><label for="c-message">Message</label><textarea id="c-message" name="message" required placeholder="Tell me a bit about what you’re looking for…"></textarea></div>
+        <div class="full"><button class="btn btn-block" type="submit">Send message {icon("arrow")}</button>
+        <p class="form-note">Your information is only used to respond to you — never shared or sold.</p></div>
+      </div>
+    </form>
+    {form_success("Thanks for reaching out!")}
+  </div>'''
+
+
+# ---------------------------------------------------------------------------
+# Layout
+# ---------------------------------------------------------------------------
+NAV = [
+    ("home", "Home", "index.html"),
+    ("about", "About", "about.html"),
+    ("sell", "Sell", "sell.html"),
+    ("buy", "Buy", "buy.html"),
+    ("properties", "Properties", "properties.html"),
+    ("reviews", "Reviews", "testimonials.html"),
+    ("contact", "Contact", "contact.html"),
+]
+
+
+def nav_items():
+    return [n for n in NAV if n[0] != "properties" or PROPERTIES]
+
+
+def header(active):
+    cur = lambda k: ' aria-current="page"' if k == active else ""
+    links = "".join(f'<a href="{h}"{cur(k)}>{l}</a>' for k, l, h in nav_items())
+    mlinks = "".join(f'<a class="m-link" href="{h}"{cur(k)}>{l}</a>' for k, l, h in nav_items())
+    return f'''<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="{SITE["brand"]} — home"><img src="assets/logo.webp" alt="{SITE["brand"]}" width="480" height="507"></a>
+    <nav class="nav" aria-label="Main">{links}</nav>
+    <div class="header-cta">
+      <a class="header-phone" href="tel:{SITE["phone_href"]}">{SITE["phone"]}</a>
+      <a class="btn" href="contact.html">Let’s talk</a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu">
+  {mlinks}
+  <div class="m-contact">
+    <a class="btn" href="tel:{SITE["phone_href"]}">{icon("phone")} Call {SITE["phone"]}</a>
+    <a class="btn btn-outline" href="mailto:{SITE["email"]}">{icon("mail")} Email Amy</a>
+  </div>
+</div>'''
+
+
+def footer():
+    explore = "".join(f'<li><a href="{h}">{l}</a></li>' for k, l, h in nav_items() if k != "home")
+    area_list = "".join(f"<li>{esc(n)}</li>" for n, _ in AREAS)
+    year = date.today().year
+    return f'''<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img class="logo" src="assets/logo.webp" alt="{SITE["brand"]}" width="480" height="507" loading="lazy">
+        <p>Honest advice and one-on-one guidance for buyers and sellers in Davis, Woodland, and the greater Sacramento area.</p>
+        <div class="socials">
+          <a href="{SITE["instagram"]}" target="_blank" rel="noopener" aria-label="Instagram">{icon("instagram")}</a>
+          <a href="{SITE["tiktok"]}" target="_blank" rel="noopener" aria-label="TikTok">{icon("tiktok")}</a>
+          <a href="{SITE["google"]}" target="_blank" rel="noopener" aria-label="Google reviews">{icon("google")}</a>
+        </div>
+      </div>
+      <div><h4>Explore</h4><ul>{explore}<li><a href="sell.html#valuation">Free home valuation</a></li></ul></div>
+      <div><h4>Service areas</h4><ul>{area_list}</ul></div>
+      <div><h4>Contact</h4><ul>
+        <li><a href="tel:{SITE["phone_href"]}">{SITE["phone"]}</a></li>
+        <li><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></li>
+        <li style="margin-top:8px">{SITE["street"]}<br>{SITE["city"]}, {SITE["state"]} {SITE["zip"]}</li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <div class="broker">
+        <img src="assets/brokerage.webp" alt="goodhome group, RE/MAX Gold" width="400" height="364" loading="lazy">
+        <div>Amy Luk, REALTOR® · CA DRE #{SITE["dre"]}<br>{SITE["brokerage"]} · {SITE["broker_legal"]}, DRE #{SITE["broker_dre"]}</div>
+      </div>
+      <div class="legal">
+        <span class="eho">{icon("eho")} Equal Housing Opportunity</span>
+        <span>© {year} {SITE["brand"]}. All rights reserved.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<nav class="action-bar" aria-label="Quick contact">
+  <a href="tel:{SITE["phone_href"]}">{icon("phone")}Call</a>
+  <a href="sms:{SITE["phone_href"]}">{icon("chat")}Text</a>
+  <a href="mailto:{SITE["email"]}">{icon("mail")}Email</a>
+</nav>'''
+
+
+def json_ld():
+    import json
+    data = {
+        "@context": "https://schema.org",
+        "@type": "RealEstateAgent",
+        "name": f'{SITE["name"]} — {SITE["brand"]}',
+        "url": SITE["url"],
+        "image": f'{SITE["url"]}/assets/amy-kitchen.webp',
+        "logo": f'{SITE["url"]}/assets/logo.webp',
+        "telephone": SITE["phone_href"],
+        "email": SITE["email"],
+        "address": {
+            "@type": "PostalAddress", "streetAddress": SITE["street"], "addressLocality": SITE["city"],
+            "addressRegion": SITE["state"], "postalCode": SITE["zip"], "addressCountry": "US",
+        },
+        "areaServed": [n for n, _ in AREAS],
+        "sameAs": [SITE["instagram"], SITE["tiktok"]],
+        "parentOrganization": {"@type": "Organization", "name": SITE["brokerage"]},
+        "identifier": f'CA DRE #{SITE["dre"]}',
+    }
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
+
+
+def page(meta, body):
+    slug = meta["slug"]
+    canonical = SITE["url"] + ("/" if slug == "index" else f"/{slug}.html")
+    body_class = meta.get("body_class", "")
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{esc(meta["title"])}</title>
+<meta name="description" content="{esc(meta["description"])}">
+<link rel="canonical" href="{canonical}">
+<meta name="theme-color" content="#fbf9f6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{SITE["brand"]}">
+<meta property="og:title" content="{esc(meta["title"])}">
+<meta property="og:description" content="{esc(meta["description"])}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{SITE["url"]}/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/webp" href="assets/favicon.webp">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Prata&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add("js")</script>
+{json_ld() if slug == "index" else ""}
+</head>
+<body class="{body_class}">
+{header(meta.get("nav"))}
+<main id="main">
+{body}
+</main>
+{footer()}
+<script src="main.js" defer></script>
+</body>
+</html>
+'''
+
+
+# ---------------------------------------------------------------------------
+# Build
+# ---------------------------------------------------------------------------
+TOKEN = re.compile(r"\{\{\s*([a-z_]+)(?::([a-z_-]+))?\s*\}\}")
+
+
+def render_tokens(text):
+    def sub(m):
+        key, arg = m.group(1), m.group(2)
+        if key == "icon": return icon(arg)
+        if key == "reviews": return reviews(arg or "all")
+        if key == "slider": return testimonial_slider(None if arg in (None, "all") else arg)
+        if key == "areas": return areas()
+        if key == "listings": return listings()
+        if key == "form": return form(arg)
+        if key in SITE: return esc(str(SITE[key]))
+        raise KeyError(f"Unknown token {m.group(0)}")
+    return TOKEN.sub(sub, text)
+
+
+def parse(path):
+    raw = path.read_text(encoding="utf-8")
+    m = re.match(r"\s*<!--(.*?)-->\s*", raw, re.S)
+    meta = {"slug": path.stem}
+    for line in m.group(1).strip().splitlines():
+        k, _, v = line.partition(":")
+        meta[k.strip()] = v.strip()
+    return meta, raw[m.end():]
+
+
+def main():
+    built = []
+    for path in sorted(SRC.glob("*.html")):
+        meta, body = parse(path)
+        out = OUT / f"{meta['slug']}.html"
+        out.write_text(page(meta, render_tokens(body)), encoding="utf-8")
+        built.append(meta["slug"])
+    pages = [s for s in built if s != "404" and (s != "properties" or PROPERTIES)]
+    urls = "\n".join(
+        f"  <url><loc>{SITE['url']}{'/' if s == 'index' else '/' + s + '.html'}</loc></url>" for s in pages
+    )
+    (OUT / "sitemap.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n'
+    )
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE['url']}/sitemap.xml\n")
+    print("Built:", ", ".join(built))
+
+
+if __name__ == "__main__":
+    main()

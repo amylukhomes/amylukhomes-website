@@ -1,0 +1,23 @@
+# Amy Luk Homes — website
+
+Static site (plain HTML/CSS/JS, no framework). The deployable site is the `site/` folder.
+
+## Editing
+- Contact info, DRE #, reviews, service areas, sold properties: edit the top of `build.py`
+- Page copy: `src/pages/*.html`
+- Styles: `site/styles.css` · Interactions: `site/main.js`
+
+Then rebuild: `python3 build.py`
+
+Preview locally: `python3 -m http.server 8765 --directory site` → http://localhost:8765
+
+## Forms
+Set `SITE["form_endpoint"]` in `build.py` to a form service URL (e.g. Formspree) to receive
+submissions directly. Left blank, forms open a pre-filled email to Amy.
+
+## Properties
+Add entries to `PROPERTIES` in `build.py`; the Properties page joins the nav automatically.
+
+## Deploying
+Pushing to `main` auto-deploys `site/` to GitHub Pages via `.github/workflows/pages.yml`.
+Remember to run `python3 build.py` and commit the regenerated `site/` before pushing.
