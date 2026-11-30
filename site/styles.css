@@ -587,13 +587,31 @@ form.sent + .form-success { display: block; }
 .quotes-band .link-arrow { color: #f1dfc4; }
 
 /* About: reviews from buyers / sellers */
-.review-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; }
-@media (max-width: 760px) { .review-split { grid-template-columns: 1fr; gap: 40px; } }
-.review-col h3 { font-size: 1.6rem; margin: 0; padding-bottom: 16px; border-bottom: 2px solid var(--gold); }
-.review-col figure { margin: 0; padding: 28px 0; }
-.review-col figure + figure { border-top: 1px solid var(--line); }
-.review-col blockquote { margin: 0; font-size: 1.08rem; line-height: 1.7; color: var(--ink-2); }
-.review-col figcaption { margin-top: 12px; font-weight: 700; color: var(--ink); }
+.review-band { background: var(--sand); }
+.review-score { display: inline-flex; align-items: center; gap: 10px; margin-top: 6px; font-weight: 600; color: var(--ink); }
+.review-stars { color: var(--gold); letter-spacing: 3px; font-size: 1.15rem; }
+.review-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+@media (max-width: 800px) { .review-split { grid-template-columns: 1fr; } }
+.review-col { display: flex; flex-direction: column; gap: 20px; }
+.review-col h3 { display: flex; align-items: center; gap: 12px; font-size: 1.5rem; margin: 0 0 4px; }
+.review-col h3 svg { width: 26px; height: 26px; color: var(--gold-deep); flex: none; }
+.review-card {
+  position: relative; margin: 0; background: #fff; border-radius: var(--radius-lg);
+  padding: 56px 32px 28px; box-shadow: var(--shadow);
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.review-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.review-card::before {
+  content: "\201C"; position: absolute; top: 4px; left: 26px;
+  font-family: var(--serif); font-size: 5rem; line-height: 1; color: var(--gold);
+}
+.review-card blockquote { margin: 0; font-family: var(--serif); font-size: 1.2rem; line-height: 1.6; color: var(--ink); }
+.review-card figcaption { display: flex; align-items: center; gap: 14px; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); font-size: .92rem; color: var(--muted); }
+.review-card figcaption strong { display: block; color: var(--ink); font-size: 1rem; }
+.review-avatar {
+  width: 44px; height: 44px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  background: var(--gold-deep); color: #fff; font-weight: 700; font-size: .85rem; letter-spacing: .04em;
+}
 
 .empty-state {
   text-align: center; padding: clamp(48px, 7vw, 90px) 24px; border-radius: var(--radius-lg);

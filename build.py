@@ -24,6 +24,13 @@ ROOT = Path(__file__).parent
 SRC = ROOT / "src" / "pages"
 OUT = ROOT / "site"
 
+
+def asset_version():
+    """Changes whenever styles.css or main.js change, so browsers load the new copy."""
+    import hashlib
+    data = (OUT / "styles.css").read_bytes() + (OUT / "main.js").read_bytes()
+    return hashlib.md5(data).hexdigest()[:8]
+
 # ---------------------------------------------------------------------------
 # Content
 # ---------------------------------------------------------------------------
@@ -566,7 +573,7 @@ def page(meta, body):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Prata&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v={asset_version()}">
 <script>document.documentElement.classList.add("js")</script>
 {json_ld() if slug == "index" else ""}
 </head>
@@ -576,7 +583,7 @@ def page(meta, body):
 {body}
 </main>
 {footer()}
-<script src="main.js" defer></script>
+<script src="main.js?v={asset_version()}" defer></script>
 </body>
 </html>
 '''
