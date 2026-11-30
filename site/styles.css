@@ -565,6 +565,26 @@ form.sent + .form-success { display: block; }
 .listing .note { margin-top: 16px; font-size: .92rem; font-weight: 600; color: var(--gold-deep); }
 .listing .link-arrow { margin-top: 18px; align-self: flex-start; }
 .listing.is-active { border: 1px solid rgba(125, 94, 62, .35); }
+/* Home: recent sales strip */
+.sales-mini { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 960px) { .sales-mini { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .sales-mini { grid-template-columns: 1fr; } }
+.sale-mini { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+.sale-mini-top { font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.sale-mini-price { font-family: var(--serif); font-size: 1.75rem; color: var(--ink); margin: 12px 0 6px; }
+.sale-mini-addr { font-weight: 600; color: var(--ink); }
+.sale-mini-specs { font-size: .9rem; color: var(--muted); margin-top: 8px; }
+
+/* Home: review quotes band */
+.quotes-band { background: #5b564e; color: #fff; }
+.quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+@media (max-width: 760px) { .quotes { grid-template-columns: 1fr; } }
+.quotes figure { margin: 0; }
+.quotes blockquote { margin: 0; font-family: var(--serif); font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.4; color: #fff; }
+.quotes figcaption { margin-top: 18px; color: #ece6dc; font-size: .98rem; }
+.quotes-more { margin: 40px 0 0; }
+.quotes-band .link-arrow { color: #f1dfc4; }
+
 .empty-state {
   text-align: center; padding: clamp(48px, 7vw, 90px) 24px; border-radius: var(--radius-lg);
   border: 1px dashed rgba(31,27,23,.25); background: var(--cream); max-width: 760px; margin-inline: auto;

@@ -116,6 +116,8 @@ AREAS = [
 #   image:  optional photo path relative to site/, e.g. "assets/1254-bray.webp"
 #           (only use photos you have the rights to)
 #   link:   optional URL, e.g. the Zillow page for an active listing
+#   featured: True shows a sold home in "Recent sales" on the home page (up to 4;
+#           with none marked, the 4 newest show)
 # To add a sale: copy one line, paste it at the top of the Sold group, edit it.
 PROPERTIES = [
     # Active
@@ -126,14 +128,14 @@ PROPERTIES = [
     {"status": "Sold", "address": "816 Rosalind Ave", "city": "Yuba City", "price": 290000, "beds": 2, "baths": 1, "sqft": 976, "side": "Buyer"},
     {"status": "Sold", "address": "1525 Griffith Dr", "city": "Woodland", "price": 660000, "beds": 5, "baths": 4, "sqft": 2713, "side": "Buyer"},
     {"status": "Sold", "address": "1107 Greene Ter", "city": "Davis", "price": 479000, "beds": 3, "baths": 3, "sqft": 1205, "side": "Seller"},
-    {"status": "Sold", "address": "2750 Brentwood Pl", "city": "Davis", "price": 860000, "beds": 4, "baths": 2, "sqft": 1596, "side": "Buyer"},
-    {"status": "Sold", "address": "2000 Banks Pl", "city": "Woodland", "price": 660000, "beds": 3, "baths": 3, "sqft": 2119, "side": "Seller"},
-    {"status": "Sold", "address": "1569 Osborn Dr", "city": "Woodland", "price": 845000, "beds": 4, "baths": 4, "sqft": 3033, "side": "Buyer"},
+    {"status": "Sold", "address": "2750 Brentwood Pl", "city": "Davis", "price": 860000, "beds": 4, "baths": 2, "sqft": 1596, "side": "Buyer", "featured": True},
+    {"status": "Sold", "address": "2000 Banks Pl", "city": "Woodland", "price": 660000, "beds": 3, "baths": 3, "sqft": 2119, "side": "Seller", "featured": True},
+    {"status": "Sold", "address": "1569 Osborn Dr", "city": "Woodland", "price": 845000, "beds": 4, "baths": 4, "sqft": 3033, "side": "Buyer", "featured": True},
     {"status": "Sold", "address": "2021 Santos St", "city": "Woodland", "price": 760000, "beds": 4, "baths": 3, "sqft": 2282, "side": "Buyer"},
     {"status": "Sold", "address": "1813 Shellhammer Dr", "city": "Woodland", "price": 687000, "beds": 4, "baths": 3, "sqft": 2443, "side": "Buyer"},
     {"status": "Sold", "address": "2405 Temple Dr", "city": "Davis", "price": 660000, "beds": 3, "baths": 2, "sqft": 1475, "side": "Buyer"},
     {"status": "Sold", "address": "2124 Miekle Ave", "city": "Woodland", "price": 850000, "beds": 4, "baths": 3, "sqft": 3004, "side": "Buyer"},
-    {"status": "Sold", "address": "3702 Miwok Pl", "city": "Davis", "price": 1022000, "beds": 4, "baths": 3, "sqft": 2751, "side": "Buyer"},
+    {"status": "Sold", "address": "3702 Miwok Pl", "city": "Davis", "price": 1022000, "beds": 4, "baths": 3, "sqft": 2751, "side": "Buyer", "featured": True},
     {"status": "Sold", "address": "3315 Laguna Ave", "city": "Davis", "price": 790000, "beds": 4, "baths": 2, "sqft": 1851, "side": "Buyer"},
     {"status": "Sold", "address": "5879 Da Vinci Way", "city": "Sacramento", "price": 595000, "beds": 3, "baths": 2, "sqft": 2081, "side": "Seller"},
     {"status": "Sold", "address": "4346 El Macero Dr", "city": "Davis", "price": 700000, "beds": 3, "baths": 2, "sqft": 1725, "side": "Buyer"},
@@ -300,6 +302,21 @@ def portfolio(part):
                  (money_short(volume / len(s)), "Average sale price"), (str(cities), "Cities served")]
         return '<div class="stats reveal">' + "".join(
             f'<div class="stat"><strong>{v}</strong><span>{k}</span></div>' for v, k in items) + "</div>"
+    if part == "featured":
+        picks = [p for p in sold() if p.get("featured")] or sold()[:4]
+        cards = []
+        for p in picks[:4]:
+            specs = " · ".join(s for s in [
+                f'{p["beds"]} bd' if p.get("beds") else p.get("type", ""),
+                f'{p["baths"]} ba' if p.get("baths") else "",
+                f'{p["sqft"]:,} sq ft' if isinstance(p.get("sqft"), int) else ""] if s)
+            cards.append(f'''    <article class="sale-mini reveal">
+      <div class="sale-mini-top">Sold · {esc(p.get("side", ""))}</div>
+      <div class="sale-mini-price">{money(p["price"])}</div>
+      <div class="sale-mini-addr">{esc(p["address"])}, {esc(p["city"])}</div>
+      <div class="sale-mini-specs">{specs}</div>
+    </article>''')
+        return '<div class="sales-mini">\n' + "\n".join(cards) + "\n  </div>"
     homes = active() if part == "active" else sold()
     if not homes:
         return f'''<div class="empty-state reveal">
@@ -579,6 +596,7 @@ def render_tokens(text):
         if key == "slider": return testimonial_slider(None if arg in (None, "all") else arg)
         if key == "areas": return areas()
         if key == "portfolio": return portfolio(arg)
+        if key == "sold_count": return str(len(sold()))
         if key == "form": return form(arg)
         if key in SITE: return esc(str(SITE[key]))
         raise KeyError(f"Unknown token {m.group(0)}")

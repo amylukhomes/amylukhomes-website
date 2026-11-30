@@ -98,14 +98,32 @@ body_class: has-hero
   </div>
 </section>
 
-<section class="section testimonials-band">
+<section class="section-tight" style="padding-top:0">
   <div class="wrap">
-    <div class="section-head center reveal">
-      <div class="eyebrow center">Words from my clients</div>
-      <h2>Kind words, real experiences</h2>
+    <div class="section-head-row">
+      <div class="section-head reveal">
+        <div class="eyebrow">Portfolio</div>
+        <h2>Recent sales</h2>
+      </div>
+      <a class="link-arrow reveal" href="portfolio.html">See all {{sold_count}} {{icon:arrow}}</a>
     </div>
-    <div class="reveal">{{slider:all}}</div>
-    <p class="center mt-2"><a class="link-arrow" href="testimonials.html">Read all reviews {{icon:arrow}}</a></p>
+    {{portfolio:featured}}
+  </div>
+</section>
+
+<section class="section quotes-band">
+  <div class="wrap">
+    <div class="quotes">
+      <figure class="reveal">
+        <blockquote>“As first-time homebuyers, we couldn’t have asked for a better agent than Amy.”</blockquote>
+        <figcaption>Drake F. · Bought in Davis</figcaption>
+      </figure>
+      <figure class="reveal reveal-d1">
+        <blockquote>“She is knowledgeable, energetic, enthusiastic and very easy to work with.”</blockquote>
+        <figcaption>Barnali B. · Home buyer</figcaption>
+      </figure>
+    </div>
+    <p class="quotes-more reveal"><a class="link-arrow" href="testimonials.html">Read all reviews {{icon:arrow}}</a></p>
   </div>
 </section>
 
