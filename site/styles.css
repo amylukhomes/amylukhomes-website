@@ -1011,3 +1011,14 @@ a.pa-feature-img:hover img { transform: scale(1.04); }
 
 /* Sell hero: living room photo, darkened */
 .sell-hero { background: linear-gradient(90deg, rgba(36,30,26,.88) 0%, rgba(36,30,26,.78) 55%, rgba(36,30,26,.68) 100%), url("assets/listings/bray/06.webp") center 55%/cover no-repeat, #3a312a; }
+
+/* ---------- Footer (version 8: kitchen photo with dark tint) ---------- */
+.site-footer { position: relative; background: linear-gradient(90deg, rgba(32,27,23,.9), rgba(32,27,23,.7)), url("assets/footer-kitchen.webp?v=3") center 52%/cover no-repeat, #2a231e; color: rgba(255,255,255,.8); padding-top: clamp(64px, 8vw, 96px); }
+.site-footer::before { content: none; display: none; }
+.footer-brand img.logo { filter: brightness(0) invert(1); opacity: .95; }
+.site-footer h4 { color: #e6cfae; }
+.site-footer a { color: #fff; }
+.site-footer a:hover { color: #e6cfae; }
+.socials a { border-color: rgba(255,255,255,.3); color: #fff; }
+.socials a:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.6); }
+.footer-bottom { border-top-color: rgba(255,255,255,.18); color: rgba(255,255,255,.65); }
