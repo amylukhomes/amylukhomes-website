@@ -924,3 +924,6 @@ a.pa-feature-img:hover img { transform: scale(1.04); }
 @media (max-width: 899px) {
   body { font-size: 16px; }
 }
+.sale-mini { overflow: hidden; }
+.sale-mini-img { margin: -24px -24px 18px; aspect-ratio: 3/2; overflow: hidden; background: var(--sand); }
+.sale-mini-img img { width: 100%; height: 100%; object-fit: cover; display: block; }

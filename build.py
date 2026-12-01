@@ -139,23 +139,23 @@ PROPERTIES = [
     {"status": "Sold", "address": "816 Rosalind Ave", "city": "Yuba City", "price": 290000, "beds": 2, "baths": 1, "sqft": 976, "side": "Buyer"},
     {"status": "Sold", "address": "1525 Griffith Dr", "city": "Woodland", "price": 660000, "beds": 5, "baths": 4, "sqft": 2713, "side": "Buyer"},
     {"status": "Sold", "address": "1107 Greene Ter", "city": "Davis", "price": 479000, "beds": 3, "baths": 3, "sqft": 1205, "side": "Seller"},
-    {"status": "Sold", "address": "2750 Brentwood Pl", "city": "Davis", "price": 860000, "beds": 4, "baths": 2, "sqft": 1596, "side": "Buyer", "featured": True},
-    {"status": "Sold", "address": "2000 Banks Pl", "city": "Woodland", "price": 660000, "beds": 3, "baths": 3, "sqft": 2119, "side": "Seller", "featured": True},
+    {"status": "Sold", "address": "2750 Brentwood Pl", "city": "Davis", "price": 860000, "beds": 4, "baths": 2, "sqft": 1596, "side": "Buyer", "featured": True, "image": "assets/listings/sold/brentwood.webp"},
+    {"status": "Sold", "address": "2000 Banks Pl", "city": "Woodland", "price": 660000, "beds": 3, "baths": 3, "sqft": 2119, "side": "Seller", "featured": True, "image": "assets/listings/sold/banks.webp"},
     {"status": "Sold", "address": "1569 Osborn Dr", "city": "Woodland", "price": 845000, "beds": 4, "baths": 4, "sqft": 3033, "side": "Buyer", "featured": True},
-    {"status": "Sold", "address": "2021 Santos St", "city": "Woodland", "price": 760000, "beds": 4, "baths": 3, "sqft": 2282, "side": "Buyer"},
+    {"status": "Sold", "address": "2021 Santos St", "city": "Woodland", "price": 760000, "beds": 4, "baths": 3, "sqft": 2282, "side": "Buyer", "image": "assets/listings/sold/santos.webp"},
     {"status": "Sold", "address": "1813 Shellhammer Dr", "city": "Woodland", "price": 687000, "beds": 4, "baths": 3, "sqft": 2443, "side": "Buyer"},
-    {"status": "Sold", "address": "2405 Temple Dr", "city": "Davis", "price": 660000, "beds": 3, "baths": 2, "sqft": 1475, "side": "Buyer"},
-    {"status": "Sold", "address": "2124 Miekle Ave", "city": "Woodland", "price": 850000, "beds": 4, "baths": 3, "sqft": 3004, "side": "Buyer"},
-    {"status": "Sold", "address": "3702 Miwok Pl", "city": "Davis", "price": 1022000, "beds": 4, "baths": 3, "sqft": 2751, "side": "Buyer", "featured": True},
-    {"status": "Sold", "address": "3315 Laguna Ave", "city": "Davis", "price": 790000, "beds": 4, "baths": 2, "sqft": 1851, "side": "Buyer"},
-    {"status": "Sold", "address": "5879 Da Vinci Way", "city": "Sacramento", "price": 595000, "beds": 3, "baths": 2, "sqft": 2081, "side": "Seller"},
-    {"status": "Sold", "address": "4346 El Macero Dr", "city": "Davis", "price": 700000, "beds": 3, "baths": 2, "sqft": 1725, "side": "Buyer"},
-    {"status": "Sold", "address": "216 Cypress Dr", "city": "Woodland", "price": 639000, "beds": 4, "baths": 2, "sqft": 1808, "side": "Buyer"},
-    {"status": "Sold", "address": "1000 Berryessa Ln #224", "city": "Davis", "price": 716000, "beds": 3, "baths": 3, "sqft": 1761, "side": "Buyer"},
-    {"status": "Sold", "address": "3507 Koso St", "city": "Davis", "price": 799000, "beds": 3, "baths": 3, "sqft": 1892, "side": "Buyer"},
-    {"status": "Sold", "address": "313 Grafton St", "city": "Woodland", "price": 540000, "beds": 4, "baths": 2, "sqft": 1786, "side": "Seller"},
-    {"status": "Sold", "address": "1805 Sander St", "city": "Woodland", "price": 640000, "beds": 4, "baths": 3, "sqft": 2587, "side": "Buyer"},
-    {"status": "Sold", "address": "6551-6553 Driftwood St", "city": "Sacramento", "price": 760000, "type": "Duplex", "side": "Buyer"},
+    {"status": "Sold", "address": "2405 Temple Dr", "city": "Davis", "price": 660000, "beds": 3, "baths": 2, "sqft": 1475, "side": "Buyer", "image": "assets/listings/sold/temple.webp"},
+    {"status": "Sold", "address": "2124 Miekle Ave", "city": "Woodland", "price": 850000, "beds": 4, "baths": 3, "sqft": 3004, "side": "Buyer", "image": "assets/listings/sold/miekle.webp"},
+    {"status": "Sold", "address": "3702 Miwok Pl", "city": "Davis", "price": 1022000, "beds": 4, "baths": 3, "sqft": 2751, "side": "Buyer", "featured": True, "image": "assets/listings/sold/miwok.webp"},
+    {"status": "Sold", "address": "3315 Laguna Ave", "city": "Davis", "price": 790000, "beds": 4, "baths": 2, "sqft": 1851, "side": "Buyer", "image": "assets/listings/sold/laguna.webp"},
+    {"status": "Sold", "address": "5879 Da Vinci Way", "city": "Sacramento", "price": 595000, "beds": 3, "baths": 2, "sqft": 2081, "side": "Seller", "image": "assets/listings/sold/da-vinci.webp"},
+    {"status": "Sold", "address": "4346 El Macero Dr", "city": "Davis", "price": 700000, "beds": 3, "baths": 2, "sqft": 1725, "side": "Buyer", "image": "assets/listings/sold/el-macero.webp"},
+    {"status": "Sold", "address": "216 Cypress Dr", "city": "Woodland", "price": 639000, "beds": 4, "baths": 2, "sqft": 1808, "side": "Buyer", "image": "assets/listings/sold/cypress.webp"},
+    {"status": "Sold", "address": "1000 Berryessa Ln #224", "city": "Davis", "price": 716000, "beds": 3, "baths": 3, "sqft": 1761, "side": "Buyer", "image": "assets/listings/sold/berryessa.webp"},
+    {"status": "Sold", "address": "3507 Koso St", "city": "Davis", "price": 799000, "beds": 3, "baths": 3, "sqft": 1892, "side": "Buyer", "image": "assets/listings/sold/koso.webp"},
+    {"status": "Sold", "address": "313 Grafton St", "city": "Woodland", "price": 540000, "beds": 4, "baths": 2, "sqft": 1786, "side": "Seller", "image": "assets/listings/sold/grafton.webp"},
+    {"status": "Sold", "address": "1805 Sander St", "city": "Woodland", "price": 640000, "beds": 4, "baths": 3, "sqft": 2587, "side": "Buyer", "image": "assets/listings/sold/sander.webp"},
+    {"status": "Sold", "address": "6551-6553 Driftwood St", "city": "Sacramento", "price": 760000, "type": "Duplex", "side": "Buyer", "image": "assets/listings/sold/driftwood.webp"},
     {"status": "Sold", "address": "1170 Greene Ter", "city": "Davis", "price": 363500, "beds": 2, "baths": 2, "sqft": 954, "side": "Buyer"},
     # Sales not shown on Zillow (add address and beds/baths/sqft when known)
     {"status": "Sold", "address": "Davis home", "city": "Davis", "price": 985000, "side": "Buyer", "note": "Off-market sale"},
@@ -326,7 +326,8 @@ def portfolio(part):
                 f'{p["beds"]} bd' if p.get("beds") else p.get("type", ""),
                 f'{p["baths"]} ba' if p.get("baths") else "",
                 f'{p["sqft"]:,} sq ft' if isinstance(p.get("sqft"), int) else ""] if s)
-            cards.append(f'''    <article class="sale-mini reveal">
+            img = f'<div class="sale-mini-img"><img src="{esc(p["image"])}" alt="{esc(p["address"])}, {esc(p["city"])}" loading="lazy"></div>' if p.get("image") else ""
+            cards.append(f'''    <article class="sale-mini reveal">{img}
       <div class="sale-mini-top">Sold · {esc(p.get("side", ""))}</div>
       <div class="sale-mini-price">{money(p["price"])}</div>
       <div class="sale-mini-addr">{esc(p["address"])}, {esc(p["city"])}</div>
