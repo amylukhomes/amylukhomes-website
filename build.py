@@ -534,7 +534,6 @@ def form(kind):
     )
     return f'''<div class="form-card">
     <h3>Send a message</h3>
-    <p>I personally read every message and typically reply within one business day.</p>
     <form {form_attrs("Website inquiry")}>
       <div class="form-grid">
         <fieldset class="field full"><legend>I’m looking to…</legend><div class="chips">{intents}</div></fieldset>

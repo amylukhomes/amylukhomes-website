@@ -1,21 +1,42 @@
 <!--
 title: Contact Amy Luk | Davis REALTOR® — Amy Luk Homes
-description: Call, text or email Davis REALTOR® Amy Luk. Whether you're starting a search, preparing to sell, or just have a question — start with what matters to you.
+description: Call, text or email Davis REALTOR® Amy Luk. Whether you're starting a search, preparing to sell, or just have a question, get in touch.
 nav: contact
 -->
-<section class="page-hero" style="padding-bottom:clamp(72px,10vw,130px)">
-  <div class="wrap split" style="align-items:start">
-    <div class="reveal">
-      <div class="eyebrow">Get in touch</div>
-      <h1>Start with what matters to you</h1>
-      <p class="lede">Tell me what you’re looking for — whether you’re beginning a search, preparing to sell, or simply have a timing question.</p>
-      <ul class="contact-list">
+<section class="ct-split">
+  <div class="ct-left">
+    <div class="ct-inner reveal">
+      <div class="eyebrow">Contact</div>
+      <h1>Get in touch</h1>
+      <p class="lede">Buying, selling, or just curious about the market? Reach out however works best for you.</p>
+      <div class="ct-card">
+        <img src="assets/amy-headshot.webp" alt="Amy Luk">
+        <div>
+          <strong>Amy Luk</strong>
+          <span>REALTOR® · DRE #{{dre}}</span>
+          <em>GoodHome Group | RE/MAX Gold</em>
+        </div>
+      </div>
+      <ul class="ct-rows">
         <li><a href="tel:{{phone_href}}"><span class="ic">{{icon:phone}}</span><span><small>Call or text</small><strong>{{phone}}</strong></span></a></li>
         <li><a href="mailto:{{email}}"><span class="ic">{{icon:mail}}</span><span><small>Email</small><strong>{{email}}</strong></span></a></li>
-        <li><a href="https://maps.google.com/?q=334+Madson+Pl,+Davis,+CA+95618" target="_blank" rel="noopener"><span class="ic">{{icon:pin}}</span><span><small>Office</small><strong>{{street}}, {{city}}, {{state}} {{zip}}</strong></span></a></li>
-        <li><a href="{{instagram}}" target="_blank" rel="noopener"><span class="ic">{{icon:instagram}}</span><span><small>Instagram</small><strong>@amylukrealestate</strong></span></a></li>
+        <li><a href="https://maps.google.com/?q=334+Madson+Pl,+Davis,+CA+95618" target="_blank" rel="noopener"><span class="ic">{{icon:pin}}</span><span><small>Office</small><strong>{{street}}, {{city}}</strong></span></a></li>
       </ul>
     </div>
-    <div class="reveal reveal-d2">{{form:contact}}</div>
+  </div>
+  <div class="ct-right">
+    <div class="ct-form reveal reveal-d1">{{form:contact}}</div>
+  </div>
+</section>
+
+<section class="ct-map">
+  <div class="wrap">
+    <div class="ct-map-head reveal">
+      <div><div class="eyebrow">Visit the office</div><h2>{{street}}, {{city}}, {{state}} {{zip}}</h2></div>
+      <a class="btn btn-outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=334+Madson+Place,+Davis,+CA+95618" target="_blank" rel="noopener">Get directions {{icon:arrow}}</a>
+    </div>
+    <div class="ct-map-frame reveal">
+      <iframe src="https://www.google.com/maps?q=334+Madson+Place,+Davis,+CA+95618&amp;output=embed" title="Map of the Amy Luk Homes office in Davis" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
   </div>
 </section>
