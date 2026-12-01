@@ -159,7 +159,7 @@ PROPERTIES = [
     {"status": "Sold", "address": "1170 Greene Ter", "city": "Davis", "price": 363500, "beds": 2, "baths": 2, "sqft": 954, "side": "Buyer", "image": "assets/listings/sold/1170-greene.webp"},
     # Sales not shown on Zillow (add address and beds/baths/sqft when known)
     {"status": "Sold", "address": "Private sale", "city": "Davis", "price": 985000, "side": "Buyer", "note": "Off-market", "image": "assets/listings/sold/arroyo.webp"},
-    {"status": "Sold", "address": "Davis home", "city": "Davis", "price": 569000, "beds": 3, "baths": 2, "sqft": 1450, "side": "Buyer", "image": "assets/listings/sold/cowell.webp"},
+    {"status": "Sold", "address": "4204 Cowell Blvd", "city": "Davis", "price": 569000, "beds": 3, "baths": 2, "sqft": 1450, "side": "Buyer", "image": "assets/listings/sold/cowell.webp"},
     {"status": "Sold", "address": "1033 Greene Ter", "city": "Davis", "price": 492000, "beds": 3, "baths": 3, "sqft": 1384, "side": "Buyer", "image": "assets/listings/sold/1033-greene.webp"},
 ]
 
