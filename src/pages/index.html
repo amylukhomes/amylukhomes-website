@@ -1,14 +1,21 @@
 <!--
-title: Amy Luk Homes | Davis & Woodland REALTOR® — Buy or Sell with Confidence
+title: Amy Luk Homes | Davis & Woodland REALTOR®
 description: Amy Luk is a Davis-based REALTOR® helping buyers and sellers across Davis, Woodland, Yolo, Sacramento, Solano and Placer counties with honest advice and one-on-one guidance.
 nav: home
 body_class: has-hero
 -->
 <section class="hero" aria-label="Welcome">
   <div class="hero-media">
-    <video autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.webp" aria-hidden="true">
-      <source src="assets/hero.mp4" type="video/mp4">
-    </video>
+    <video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.webp" aria-hidden="true"
+      data-desktop="assets/hero.mp4?v=2" data-mobile="assets/hero-mobile.mp4" data-mobile-poster="assets/hero-poster-mobile.webp"></video>
+    <script>
+    (function () {
+      var v = document.getElementById('hero-video');
+      var tall = window.matchMedia('(max-aspect-ratio: 1/1)').matches;
+      if (tall) v.poster = v.getAttribute('data-mobile-poster');
+      v.src = v.getAttribute(tall ? 'data-mobile' : 'data-desktop');
+    }());
+    </script>
   </div>
   <div class="wrap">
     <div class="eyebrow light">Davis · Woodland · Greater Sacramento</div>
