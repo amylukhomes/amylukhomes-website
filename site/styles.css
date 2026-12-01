@@ -914,3 +914,12 @@ a.pa-feature-img:hover img { transform: scale(1.04); }
   .pa-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) { .pa-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Overall size: slightly smaller everywhere ---------- */
+@media (min-width: 900px) {
+  body { zoom: 0.88; }
+  .lb { zoom: calc(1 / 0.88); }
+}
+@media (max-width: 899px) {
+  body { font-size: 16px; }
+}
