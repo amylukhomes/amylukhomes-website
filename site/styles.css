@@ -792,3 +792,50 @@ form.sent + .form-success { display: block; }
 
 /* Cards on dark sections keep dark text */
 .bg-dark .form-card h3, .bg-dark .form-card h2 { color: var(--ink); }
+
+/* ---------- Listing page (1254 Bray Dr) ---------- */
+.lp { padding: 28px 0 clamp(72px, 9vw, 120px); }
+.lp-back { display: inline-block; font-weight: 600; color: var(--gold-deep); text-decoration: none; margin-bottom: 18px; }
+.lp-back:hover { color: var(--ink); }
+.lp-gallery { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 12px; height: clamp(320px, 42vw, 540px); }
+.lp-photo { position: relative; border-radius: var(--radius-lg); overflow: hidden; background: linear-gradient(140deg, #e6cfae, var(--sand)); display: flex; align-items: center; justify-content: center; color: var(--gold-deep); font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.lp-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lp-photo-main { grid-row: span 2; }
+.lp-body { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); align-items: start; margin-top: clamp(32px, 4vw, 52px); }
+.lp-tags { display: flex; gap: 12px; align-items: center; font-size: 15px; color: var(--muted); }
+.lp h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 5vw, 58px); line-height: 1.05; color: var(--ink); margin: 16px 0 6px; }
+.lp-city { font-size: 18px; }
+.lp-price { font-family: var(--serif); font-size: clamp(32px, 3.5vw, 42px); color: var(--ink); margin-top: 18px; }
+.lp-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
+.lp-facts div { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+.lp-facts strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 26px; color: var(--ink); }
+.lp-facts span { font-size: 13px; color: var(--muted); }
+.lp-main h2 { font-family: var(--serif); font-weight: 400; font-size: 30px; color: var(--ink); margin: 44px 0 14px; }
+.lp-main p { margin: 0 0 14px; }
+.lp-highlights { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; }
+.lp-highlights li { position: relative; padding-left: 24px; }
+.lp-highlights li::before { content: "✦"; position: absolute; left: 0; color: var(--gold); }
+.lp-details { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+.lp-details div { border-top: 1px solid var(--line); padding: 12px 0; }
+.lp-details dt { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-deep); }
+.lp-details dd { margin: 2px 0 0; color: var(--ink); }
+.lp-fine { font-size: 13px; color: var(--muted); margin-top: 18px !important; }
+.lp-side { position: sticky; top: calc(var(--header-h) + 20px); display: grid; gap: 16px; }
+.lp-open { background: var(--sand); border-radius: 16px; padding: 16px 20px; }
+.lp-open span { display: block; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-deep); }
+.lp-open strong { font-size: 18px; color: var(--ink); }
+.lp-agent { display: flex; gap: 14px; align-items: center; padding: 4px 6px; }
+.lp-agent img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+.lp-agent strong { display: block; color: var(--ink); }
+.lp-agent a { color: var(--gold-deep); font-weight: 600; text-decoration: none; }
+@media (max-width: 900px) {
+  .lp-body { grid-template-columns: 1fr; }
+  .lp-side { position: static; }
+}
+@media (max-width: 640px) {
+  .lp-gallery { grid-template-columns: 1fr; grid-template-rows: none; height: auto; }
+  .lp-gallery .lp-photo { aspect-ratio: 4/3; }
+  .lp-gallery .lp-photo:not(.lp-photo-main) { display: none; }
+  .lp-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lp-highlights, .lp-details { grid-template-columns: 1fr; }
+}
