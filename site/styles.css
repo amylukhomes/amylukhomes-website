@@ -1073,3 +1073,10 @@ a.pa-feature-img:hover img { transform: scale(1.04); }
 .page-about .values-band { background: #5b564e; }
 .page-about .values-band h3 { color: #fff; }
 .page-about .values-band p { color: rgba(255,255,255,.82); }
+
+/* About: lighter, smaller review cards */
+.page-about .review-card { padding: 22px 24px 20px; }
+.page-about .review-card::before { content: "★★★★★"; position: static; display: block; font-family: var(--sans); font-size: 13px; letter-spacing: 3px; line-height: 1; color: var(--gold); margin-bottom: 12px; }
+.page-about .review-card blockquote { font-family: var(--sans); font-size: 15px; line-height: 1.7; color: var(--ink-2); font-style: italic; }
+.page-about .review-card figcaption { margin-top: 14px; padding-top: 12px; font-size: 13px; }
+.page-about .review-card figcaption strong { font-size: 14px; }
