@@ -1037,3 +1037,16 @@ a.pa-feature-img:hover img { transform: scale(1.04); }
 .sell-hero .field textarea { min-height: 64px; }
 .sell-hero .form-card .btn { padding: 12px 20px; }
 .sell-hero .form-note { font-size: 12px; margin-top: 8px; }
+
+/* Footer: more compact */
+.site-footer { padding-top: clamp(36px, 4vw, 52px); font-size: .9rem; }
+.footer-top { gap: 28px; padding-bottom: 28px; }
+.footer-brand img.logo { height: 64px; margin-bottom: 12px; }
+.footer-brand p { line-height: 1.55; margin: 0; }
+.site-footer h4 { margin-bottom: 10px; }
+.site-footer ul { gap: 4px; }
+.socials { margin-top: 14px; }
+.socials a { width: 34px; height: 34px; }
+.socials svg { width: 15px; height: 15px; }
+.footer-bottom { padding: 16px 0 20px; }
+.broker img { height: 42px; }
