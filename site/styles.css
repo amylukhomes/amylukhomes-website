@@ -1139,3 +1139,5 @@ a.pa-feature-img:hover img { transform: scale(1.04); }
 
 /* Contact: Bray living room photo */
 .ct-right { background: linear-gradient(rgba(32,27,23,.5), rgba(32,27,23,.5)), url("assets/listings/bray/08.webp") center 50%/cover no-repeat, var(--espresso); }
+.ct-right { justify-content: center; }
+.ct-form { margin-inline: auto; }
