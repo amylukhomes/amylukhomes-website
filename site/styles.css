@@ -1000,7 +1000,7 @@ a.pa-feature-img:hover img { transform: scale(1.04); }
 /* ---------- Footer (version 9: kitchen photo band + sand) ---------- */
 .site-footer { background: #efe6da; color: var(--ink-2); padding-top: 0; }
 .site-footer::before { content: ""; display: block; height: clamp(160px, 18vw, 260px); margin-bottom: clamp(40px, 5vw, 64px);
-  background: linear-gradient(180deg, rgba(239,230,218,0) 50%, #efe6da 100%), url("assets/footer-kitchen.webp?v=2") center 45%/cover no-repeat; }
+  background: linear-gradient(180deg, rgba(239,230,218,0) 50%, #efe6da 100%), url("assets/footer-kitchen.webp?v=3") center 50%/cover no-repeat; }
 .footer-brand img.logo { filter: none; opacity: 1; }
 .site-footer h4 { color: var(--gold-deep); }
 .site-footer a { color: var(--ink); }
