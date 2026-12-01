@@ -600,9 +600,7 @@ def footer():
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand">
-        <img class="logo" src="assets/logo.webp" alt="{SITE["brand"]}" width="480" height="507" loading="lazy">
-        <p>Honest advice and one-on-one guidance for buyers and sellers in Davis, Woodland, and the greater Sacramento area.</p>
-        <div class="socials">
+        <img class="logo" src="assets/logo.webp" alt="{SITE["brand"]}" width="480" height="507" loading="lazy">        <div class="socials">
           <a href="{SITE["instagram"]}" target="_blank" rel="noopener" aria-label="Instagram">{icon("instagram")}</a>
           <a href="{SITE["tiktok"]}" target="_blank" rel="noopener" aria-label="TikTok">{icon("tiktok")}</a>
           <a href="{SITE["google"]}" target="_blank" rel="noopener" aria-label="Google reviews">{icon("google")}</a>
