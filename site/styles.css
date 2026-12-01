@@ -949,3 +949,44 @@ a.pa-feature-img:hover img { transform: scale(1.04); }
 .pa-btns { margin-top: 14px; gap: 8px; }
 .pa-btns .btn { padding: 9px 16px; font-size: 14px; }
 .pa-feature-body > .pa-feature-price { font-size: 28px; }
+
+/* ---------- Reviews page (design C2) ---------- */
+.rv-hero { position: relative; color: #e8dfd3; background: var(--espresso) url("assets/listings/sold/miekle.webp") center/cover no-repeat; }
+.rv-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(42,35,30,.96) 0%, rgba(42,35,30,.86) 45%, rgba(42,35,30,.55) 100%); }
+.rv-hero-grid { position: relative; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(32px,5vw,56px); align-items: center; padding: clamp(64px,8vw,104px) 0; }
+.rv-hero .eyebrow { color: #e6cfae; }
+.rv-hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px,5vw,58px); line-height: 1.06; color: #fff; margin: 16px 0 18px; }
+.rv-hero .lede { color: #e8dfd3; }
+.rv-stats { display: flex; gap: 32px; border-top: 1px solid rgba(232,223,211,.25); padding-top: 24px; margin-top: 26px; }
+.rv-stats strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 40px; color: #e6cfae; line-height: 1.2; }
+.rv-stats span { font-size: 14px; }
+.rv-rotator { position: relative; background: var(--cream); color: var(--ink-2); border-radius: 24px; padding: 36px 36px 30px; display: grid; }
+.rv-slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .6s var(--ease); }
+.rv-slide.on { opacity: 1; visibility: visible; }
+.rv-stars { color: var(--gold); letter-spacing: 3px; }
+.rv-slide blockquote { margin: 14px 0 0; font-family: var(--serif); font-size: clamp(22px,2.2vw,26px); line-height: 1.35; color: var(--ink); }
+.rv-slide p { font-size: 15px; line-height: 1.7; margin: 12px 0 0; }
+.rv-who { display: flex; gap: 12px; align-items: center; margin-top: 18px; }
+.rv-who strong { display: block; color: var(--ink); }
+.rv-who span { font-size: 13px; color: var(--gold-deep); }
+.rv-av { flex: 0 0 42px; width: 42px; height: 42px; border-radius: 50%; background: #e6cfae; color: var(--ink); font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; }
+.rv-dots { display: flex; gap: 8px; margin-top: 22px; }
+.rv-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 9px; background: #d9cbb8; cursor: pointer; transition: width .3s var(--ease), background .3s; }
+.rv-dots button.on { width: 22px; background: var(--gold-deep); }
+.rv-section { padding: clamp(56px,7vw,80px) 0 24px; }
+.rv-tiles { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-top: 20px; }
+.rv-tile { background: var(--sand); border-radius: 18px; padding: 22px; }
+.rv-tile strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 22px; color: var(--ink); }
+.rv-tile span { display: block; font-size: 14px; margin-top: 8px; font-style: italic; }
+.rv-cards { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 22px; margin-top: 24px; }
+.rv-card { margin: 0; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 18px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+.rv-card blockquote { margin: 8px 0 0; font-size: 16px; line-height: 1.7; }
+.rv-card blockquote strong { color: var(--ink); }
+.rv-card figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
+.rv-card figcaption strong { color: var(--ink); }
+.rv-more { text-align: center; margin: 40px 0 clamp(48px,6vw,72px); }
+@media (max-width: 900px) {
+  .rv-hero-grid, .rv-cards { grid-template-columns: 1fr; }
+  .rv-tiles { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .rv-hero::before { background: rgba(42,35,30,.88); }
+}
