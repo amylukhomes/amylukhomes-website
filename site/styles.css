@@ -1141,3 +1141,21 @@ a.pa-feature-img:hover img { transform: scale(1.04); }
 .ct-right { background: linear-gradient(rgba(32,27,23,.5), rgba(32,27,23,.5)), url("assets/listings/bray/08.webp") center 50%/cover no-repeat, var(--espresso); }
 .ct-right { justify-content: center; }
 .ct-form { margin-inline: auto; }
+
+/* Buy page: compact search form */
+.buy-start { padding: clamp(48px, 6vw, 72px) 0; }
+.buy-start .split { align-items: start; }
+.buy-start .split > div:first-child { position: sticky; top: calc(var(--header-h) + 32px); }
+.buy-start .form-card { padding: clamp(22px, 2.6vw, 30px); }
+.buy-start .form-card h3 { font-size: 22px; margin-bottom: 4px; }
+.buy-start .form-card > p { font-size: 14px; line-height: 1.55; margin-bottom: 14px; }
+.buy-start .form-grid { gap: 10px 12px; }
+.buy-start .field label, .buy-start .field legend { font-size: 13px; margin-bottom: 4px; }
+.buy-start .field input, .buy-start .field select, .buy-start .field textarea { padding: 9px 12px; font-size: 15px; }
+.buy-start .field select { padding-right: 36px; }
+.buy-start .field textarea { min-height: 64px; }
+.buy-start .chips { gap: 6px; }
+.buy-start .chips span { padding: 6px 12px; font-size: 13px; }
+.buy-start .form-card .btn { padding: 12px 20px; }
+.buy-start .form-note { font-size: 12px; margin-top: 8px; }
+@media (max-width: 860px) { .buy-start .split > div:first-child { position: static; } }
