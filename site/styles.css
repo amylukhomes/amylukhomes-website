@@ -948,3 +948,4 @@ a.pa-feature-img:hover img { transform: scale(1.04); }
 .pa-note { margin-top: 12px; padding: 8px 12px; font-size: 14px; }
 .pa-btns { margin-top: 14px; gap: 8px; }
 .pa-btns .btn { padding: 9px 16px; font-size: 14px; }
+.pa-feature-body > .pa-feature-price { font-size: 28px; }
