@@ -134,16 +134,16 @@ PROPERTIES = [
     # Active
     {"status": "For Sale", "address": "1254 Bray Dr", "city": "Woodland", "price": 625000, "beds": 3, "baths": 2, "sqft": 1587, "side": "Seller", "note": "Open house Sat, Dec 5 · 1–3pm", "link": "1254-bray-dr.html", "image": "assets/listings/bray/38.webp"},
     # Sold
-    {"status": "Sold", "address": "1661 Spring St #433", "city": "Davis", "price": 605000, "beds": 2, "baths": 2, "sqft": 1431, "side": "Buyer"},
-    {"status": "Sold", "address": "633 Fourness Dr", "city": "West Sacramento", "price": 405000, "beds": 3, "baths": 2, "sqft": 1264, "side": "Buyer"},
-    {"status": "Sold", "address": "816 Rosalind Ave", "city": "Yuba City", "price": 290000, "beds": 2, "baths": 1, "sqft": 976, "side": "Buyer"},
-    {"status": "Sold", "address": "1525 Griffith Dr", "city": "Woodland", "price": 660000, "beds": 5, "baths": 4, "sqft": 2713, "side": "Buyer"},
-    {"status": "Sold", "address": "1107 Greene Ter", "city": "Davis", "price": 479000, "beds": 3, "baths": 3, "sqft": 1205, "side": "Seller"},
+    {"status": "Sold", "address": "1661 Spring St #433", "city": "Davis", "price": 605000, "beds": 2, "baths": 2, "sqft": 1431, "side": "Buyer", "image": "assets/listings/sold/spring.webp"},
+    {"status": "Sold", "address": "633 Fourness Dr", "city": "West Sacramento", "price": 405000, "beds": 3, "baths": 2, "sqft": 1264, "side": "Buyer", "image": "assets/listings/sold/fourness.webp"},
+    {"status": "Sold", "address": "816 Rosalind Ave", "city": "Yuba City", "price": 290000, "beds": 2, "baths": 1, "sqft": 976, "side": "Buyer", "image": "assets/listings/sold/rosalind.webp"},
+    {"status": "Sold", "address": "1525 Griffith Dr", "city": "Woodland", "price": 660000, "beds": 5, "baths": 4, "sqft": 2713, "side": "Buyer", "image": "assets/listings/sold/griffith.webp"},
+    {"status": "Sold", "address": "1107 Greene Ter", "city": "Davis", "price": 479000, "beds": 3, "baths": 3, "sqft": 1205, "side": "Seller", "image": "assets/listings/sold/1107-greene.webp"},
     {"status": "Sold", "address": "2750 Brentwood Pl", "city": "Davis", "price": 860000, "beds": 4, "baths": 2, "sqft": 1596, "side": "Buyer", "featured": True, "image": "assets/listings/sold/brentwood.webp"},
     {"status": "Sold", "address": "2000 Banks Pl", "city": "Woodland", "price": 660000, "beds": 3, "baths": 3, "sqft": 2119, "side": "Seller", "featured": True, "image": "assets/listings/sold/banks.webp"},
-    {"status": "Sold", "address": "1569 Osborn Dr", "city": "Woodland", "price": 845000, "beds": 4, "baths": 4, "sqft": 3033, "side": "Buyer", "featured": True},
+    {"status": "Sold", "address": "1569 Osborn Dr", "city": "Woodland", "price": 845000, "beds": 4, "baths": 4, "sqft": 3033, "side": "Buyer", "featured": True, "image": "assets/listings/sold/osborn.webp"},
     {"status": "Sold", "address": "2021 Santos St", "city": "Woodland", "price": 760000, "beds": 4, "baths": 3, "sqft": 2282, "side": "Buyer", "image": "assets/listings/sold/santos.webp"},
-    {"status": "Sold", "address": "1813 Shellhammer Dr", "city": "Woodland", "price": 687000, "beds": 4, "baths": 3, "sqft": 2443, "side": "Buyer"},
+    {"status": "Sold", "address": "1813 Shellhammer Dr", "city": "Woodland", "price": 687000, "beds": 4, "baths": 3, "sqft": 2443, "side": "Buyer", "image": "assets/listings/sold/shellhammer.webp"},
     {"status": "Sold", "address": "2405 Temple Dr", "city": "Davis", "price": 660000, "beds": 3, "baths": 2, "sqft": 1475, "side": "Buyer", "image": "assets/listings/sold/temple.webp"},
     {"status": "Sold", "address": "2124 Miekle Ave", "city": "Woodland", "price": 850000, "beds": 4, "baths": 3, "sqft": 3004, "side": "Buyer", "image": "assets/listings/sold/miekle.webp"},
     {"status": "Sold", "address": "3702 Miwok Pl", "city": "Davis", "price": 1022000, "beds": 4, "baths": 3, "sqft": 2751, "side": "Buyer", "featured": True, "image": "assets/listings/sold/miwok.webp"},
@@ -158,7 +158,7 @@ PROPERTIES = [
     {"status": "Sold", "address": "6551-6553 Driftwood St", "city": "Sacramento", "price": 760000, "type": "Duplex", "side": "Buyer", "image": "assets/listings/sold/driftwood.webp"},
     {"status": "Sold", "address": "1170 Greene Ter", "city": "Davis", "price": 363500, "beds": 2, "baths": 2, "sqft": 954, "side": "Buyer"},
     # Sales not shown on Zillow (add address and beds/baths/sqft when known)
-    {"status": "Sold", "address": "Davis home", "city": "Davis", "price": 985000, "side": "Buyer", "note": "Off-market sale"},
+    {"status": "Sold", "address": "Private sale", "city": "Davis", "price": 985000, "side": "Buyer", "note": "Off-market", "image": "assets/listings/sold/arroyo.webp"},
     {"status": "Sold", "address": "Davis home", "city": "Davis", "price": 569000, "side": "Buyer"},
     {"status": "Sold", "address": "Davis home", "city": "Davis", "price": 492000, "side": "Buyer"},
 ]
