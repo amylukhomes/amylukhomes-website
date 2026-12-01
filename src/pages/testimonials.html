@@ -29,8 +29,8 @@ nav: reviews
         </div>
         <div class="rv-slide">
           <div class="rv-stars" aria-label="5 stars">★★★★★</div>
-          <blockquote>“She worked tirelessly to ensure that she met our demands.”</blockquote>
-          <p>Throughout the search, she constantly communicated with us and made sure that she understood what we were looking for.</p>
+          <blockquote>“She was such a breath of fresh air to work with.”</blockquote>
+          <p>Not only she helped us finding the dream home we wanted but also made the whole searching and all the way down to the closing process such a smooth and easy one. She constantly communicated with us and made sure that our needs and wants were met.</p>
           <div class="rv-who"><span class="rv-av">NC</span><div><strong>Newton C.</strong><span>Bought in Davis</span></div></div>
         </div>
         <div class="rv-slide">
@@ -78,7 +78,8 @@ nav: reviews
         <figcaption><strong>Barnali B.</strong> · Home buyer</figcaption></div></figure>
       <figure class="rv-card reveal"><span class="rv-av">NC</span><div>
         <div class="rv-stars" aria-label="5 stars">★★★★★</div>
-        <blockquote><strong>She was such a breath of fresh air to work with.</strong> Saying Amy is one of the best agents we have ever worked with is big understatement. Not only she helped us finding the dream home we wanted but also made the whole searching and all the way down to the closing process such a smooth and easy one. She constantly communicated with us and made sure that our needs and wants were met and she made absolutely sure that we had a great experience with our search. We are so glad that we chose to work with her and absolutely thrilled that we made the right decision choosing her to represent us as the buyers. We highly recommend her as your realtor agent and we absolutely ensure that you won’t regret with that decision. Thank you so much, Amy, for finding us our dream home and made the whole process a smooth one.</blockquote>
+        <blockquote class="rv-long"><strong>She was such a breath of fresh air to work with.</strong> Saying Amy is one of the best agents we have ever worked with is big understatement. Not only she helped us finding the dream home we wanted but also made the whole searching and all the way down to the closing process such a smooth and easy one. She constantly communicated with us and made sure that our needs and wants were met and she made absolutely sure that we had a great experience with our search. We are so glad that we chose to work with her and absolutely thrilled that we made the right decision choosing her to represent us as the buyers. We highly recommend her as your realtor agent and we absolutely ensure that you won’t regret with that decision. Thank you so much, Amy, for finding us our dream home and made the whole process a smooth one.</blockquote>
+        <button type="button" class="rv-toggle" aria-expanded="false">Read more</button>
         <figcaption><strong>Newton C.</strong> · Bought in Davis</figcaption></div></figure>
       <figure class="rv-card reveal"><span class="rv-av">H</span><div>
         <div class="rv-stars" aria-label="5 stars">★★★★★</div>
@@ -129,4 +130,14 @@ nav: reviews
   root.addEventListener('mouseleave', start);
   start();
 }());
+</script>
+
+<script>
+document.querySelectorAll('.rv-toggle').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var q = b.previousElementSibling, open = q.classList.toggle('open');
+    b.textContent = open ? 'Show less' : 'Read more';
+    b.setAttribute('aria-expanded', open);
+  });
+});
 </script>

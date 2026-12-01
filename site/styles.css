@@ -992,3 +992,7 @@ a.pa-feature-img:hover img { transform: scale(1.04); }
 }
 
 .rv-more { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+.rv-long:not(.open) { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.rv-toggle { margin-top: 8px; padding: 0; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 700; color: var(--gold-deep); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.rv-toggle:hover { color: var(--ink); }
