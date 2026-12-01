@@ -87,8 +87,9 @@ nav: reviews
         <figcaption><strong>Hamza</strong> · First-time buyer</figcaption></div></figure>
       <figure class="rv-card reveal"><span class="rv-av">DZ</span><div>
         <div class="rv-stars" aria-label="5 stars">★★★★★</div>
-        <blockquote><strong>An excellent communicator with an eye for detail.</strong> Amy worked hard to keep us well informed, worked seamlessly with everyone involved and was so kind and easy to work with. She even went the extra mile with some last-minute painting touchups.</blockquote>
-        <figcaption><strong>Dan Z.</strong> · Home buyer</figcaption></div></figure>
+        <blockquote class="rv-long"><strong>She even presented us with a housewarming gift on our day of closing!</strong> I cannot praise Amy enough for being such a wonderful agent to work with. Throughout the entire process, Amy worked hard to keep us well informed, worked seamlessly with everyone involved in the process and was so kind and easy to work with the entire time. She is an excellent communicator, extremely knowledgeable, responsive and resourceful with an eye for detail and went the extra mile with some last-minute painting touchups needed on the property we purchased. She even presented us with a housewarming gift on our day of closing! In short, I would highly recommend Amy for any and all of your property purchase needs!</blockquote>
+        <button type="button" class="rv-toggle" aria-expanded="false">Read more</button>
+        <figcaption><strong>Daniel Z.</strong> · Home buyer</figcaption></div></figure>
       <figure class="rv-card reveal"><span class="rv-av">YZ</span><div>
         <div class="rv-stars" aria-label="5 stars">★★★★★</div>
         <blockquote><strong>We bought the house of our choice.</strong> She took us to visit dozens of houses more than 10 times. In the end, we successfully bought the house of our choice.</blockquote>
@@ -134,6 +135,7 @@ nav: reviews
 
 <script>
 document.querySelectorAll('.rv-toggle').forEach(function (b) {
+  var q0 = b.previousElementSibling; if (q0.scrollHeight <= q0.clientHeight + 2) { b.remove(); return; }
   b.addEventListener('click', function () {
     var q = b.previousElementSibling, open = q.classList.toggle('open');
     b.textContent = open ? 'Show less' : 'Read more';
