@@ -156,11 +156,11 @@ PROPERTIES = [
     {"status": "Sold", "address": "313 Grafton St", "city": "Woodland", "price": 540000, "beds": 4, "baths": 2, "sqft": 1786, "side": "Seller", "image": "assets/listings/sold/grafton.webp"},
     {"status": "Sold", "address": "1805 Sander St", "city": "Woodland", "price": 640000, "beds": 4, "baths": 3, "sqft": 2587, "side": "Buyer", "image": "assets/listings/sold/sander.webp"},
     {"status": "Sold", "address": "6551-6553 Driftwood St", "city": "Sacramento", "price": 760000, "type": "Duplex", "side": "Buyer", "image": "assets/listings/sold/driftwood.webp"},
-    {"status": "Sold", "address": "1170 Greene Ter", "city": "Davis", "price": 363500, "beds": 2, "baths": 2, "sqft": 954, "side": "Buyer"},
+    {"status": "Sold", "address": "1170 Greene Ter", "city": "Davis", "price": 363500, "beds": 2, "baths": 2, "sqft": 954, "side": "Buyer", "image": "assets/listings/sold/1170-greene.webp"},
     # Sales not shown on Zillow (add address and beds/baths/sqft when known)
     {"status": "Sold", "address": "Private sale", "city": "Davis", "price": 985000, "side": "Buyer", "note": "Off-market", "image": "assets/listings/sold/arroyo.webp"},
-    {"status": "Sold", "address": "Davis home", "city": "Davis", "price": 569000, "side": "Buyer"},
-    {"status": "Sold", "address": "Davis home", "city": "Davis", "price": 492000, "side": "Buyer"},
+    {"status": "Sold", "address": "Davis home", "city": "Davis", "price": 569000, "beds": 3, "baths": 2, "sqft": 1450, "side": "Buyer", "image": "assets/listings/sold/cowell.webp"},
+    {"status": "Sold", "address": "1033 Greene Ter", "city": "Davis", "price": 492000, "beds": 3, "baths": 3, "sqft": 1384, "side": "Buyer", "image": "assets/listings/sold/1033-greene.webp"},
 ]
 
 # ---------------------------------------------------------------------------
@@ -328,7 +328,7 @@ def portfolio(part):
                 f'{p["sqft"]:,} sq ft' if isinstance(p.get("sqft"), int) else ""] if s)
             img = f'<div class="sale-mini-img"><img src="{esc(p["image"])}" alt="{esc(p["address"])}, {esc(p["city"])}" loading="lazy"></div>' if p.get("image") else ""
             cards.append(f'''    <article class="sale-mini reveal">{img}
-      <div class="sale-mini-top">Sold · {esc(p.get("side", ""))}</div>
+      <div class="sale-mini-top">Sold</div>
       <div class="sale-mini-price">{money(p["price"])}</div>
       <div class="sale-mini-addr">{esc(p["address"])}, {esc(p["city"])}</div>
       <div class="sale-mini-specs">{specs}</div>
@@ -391,7 +391,6 @@ def portfolio(part):
         <div class="pa-card-price">{money(p["price"])}</div>
         <div class="pa-card-addr">{esc(p["address"])}</div>
         <div class="pa-card-city">{esc(p["city"])}, CA{(" · " + specs) if specs else ""}</div>
-        <div class="pa-card-side">{side}</div>
       </div>
     </article>''')
         more = f'<div class="pa-showall"><button type="button" class="btn btn-outline" id="pa-showall">Show all {len(homes)} homes</button></div>' if len(homes) > 9 else ""
