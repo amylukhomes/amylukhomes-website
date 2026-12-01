@@ -1080,3 +1080,6 @@ a.pa-feature-img:hover img { transform: scale(1.04); }
 .page-about .review-card blockquote { font-family: var(--sans); font-size: 15px; line-height: 1.7; color: var(--ink-2); font-style: italic; }
 .page-about .review-card figcaption { margin-top: 14px; padding-top: 12px; font-size: 13px; }
 .page-about .review-card figcaption strong { font-size: 14px; }
+
+/* Home: slimmer gray reviews band */
+.quotes-band { padding: clamp(36px, 4.5vw, 56px) 0; }
