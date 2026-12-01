@@ -918,6 +918,7 @@ a.pa-feature-img:hover img { transform: scale(1.04); }
 /* ---------- Overall size: slightly smaller everywhere ---------- */
 @media (min-width: 900px) {
   body { zoom: 0.88; }
+  .hero { min-height: min(calc(100svh / 0.88), 1045px); }
   .lb { zoom: calc(1 / 0.88); }
 }
 @media (max-width: 899px) {
