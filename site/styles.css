@@ -1083,3 +1083,7 @@ a.pa-feature-img:hover img { transform: scale(1.04); }
 
 /* Home: slimmer gray reviews band */
 .quotes-band { padding: clamp(36px, 4.5vw, 56px) 0; }
+
+/* About: bigger kitchen photo next to quote */
+.about-quote .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+.about-quote img { max-width: 440px; }
