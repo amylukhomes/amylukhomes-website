@@ -1087,3 +1087,10 @@ a.pa-feature-img:hover img { transform: scale(1.04); }
 /* About: bigger kitchen photo next to quote */
 .about-quote .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
 .about-quote img { max-width: 440px; }
+
+/* About: review cards a bit bigger again */
+.page-about .review-card { padding: 28px 30px 24px; }
+.page-about .review-card::before { font-size: 15px; margin-bottom: 14px; }
+.page-about .review-card blockquote { font-family: var(--serif); font-style: normal; font-size: 17.5px; line-height: 1.6; color: var(--ink); }
+.page-about .review-card figcaption { margin-top: 18px; padding-top: 16px; font-size: 14px; }
+.page-about .review-card figcaption strong { font-size: 15px; }
