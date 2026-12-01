@@ -678,6 +678,7 @@ def page(meta, body):
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{SITE["url"]}/assets/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png?v=2">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
