@@ -1022,3 +1022,18 @@ a.pa-feature-img:hover img { transform: scale(1.04); }
 .socials a { border-color: rgba(255,255,255,.3); color: #fff; }
 .socials a:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.6); }
 .footer-bottom { border-top-color: rgba(255,255,255,.18); color: rgba(255,255,255,.65); }
+
+/* Sell hero: tighter */
+.sell-hero { padding: clamp(40px, 5vw, 64px) 0 clamp(48px, 6vw, 72px); }
+.sell-hero .wrap > div:first-child { padding-top: clamp(0px, 2vw, 24px); }
+.sell-hero h1 { font-size: clamp(34px, 3.8vw, 46px); line-height: 1.1; margin: 14px 0 16px; }
+.sell-hero .lede { font-size: 16px; }
+.sell-hero .form-card { padding: clamp(22px, 2.6vw, 30px); }
+.sell-hero .form-card h3 { font-size: 22px; margin-bottom: 4px; }
+.sell-hero .form-card > p { font-size: 14px; line-height: 1.55; margin-bottom: 16px; }
+.sell-hero .form-grid { gap: 10px 12px; }
+.sell-hero .field label { font-size: 13px; margin-bottom: 4px; }
+.sell-hero .field input, .sell-hero .field select, .sell-hero .field textarea { padding: 9px 12px; font-size: 15px; }
+.sell-hero .field textarea { min-height: 64px; }
+.sell-hero .form-card .btn { padding: 12px 20px; }
+.sell-hero .form-note { font-size: 12px; margin-top: 8px; }
