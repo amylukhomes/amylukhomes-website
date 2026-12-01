@@ -132,7 +132,7 @@ HOMES_SOLD = 0
 
 PROPERTIES = [
     # Active
-    {"status": "For Sale", "address": "1254 Bray Dr", "city": "Woodland", "price": 625000, "beds": 3, "baths": 2, "sqft": 1587, "side": "Seller", "note": "Open house Sat, Dec 5 · 1–3pm", "link": "1254-bray-dr.html"},
+    {"status": "For Sale", "address": "1254 Bray Dr", "city": "Woodland", "price": 625000, "beds": 3, "baths": 2, "sqft": 1587, "side": "Seller", "note": "Open house Sat, Dec 5 · 1–3pm", "link": "1254-bray-dr.html", "image": "assets/listings/bray/38.webp"},
     # Sold
     {"status": "Sold", "address": "1661 Spring St #433", "city": "Davis", "price": 605000, "beds": 2, "baths": 2, "sqft": 1431, "side": "Buyer"},
     {"status": "Sold", "address": "633 Fourness Dr", "city": "West Sacramento", "price": 405000, "beds": 3, "baths": 2, "sqft": 1264, "side": "Buyer"},
@@ -333,6 +333,91 @@ def portfolio(part):
       <div class="sale-mini-specs">{specs}</div>
     </article>''')
         return '<div class="sales-mini">\n' + "\n".join(cards) + "\n  </div>"
+    if part == "stat_cards":
+        s = sold()
+        volume = sum(p["price"] for p in s)
+        items = [(str(HOMES_SOLD or len(s)), "Homes sold"), (money_short(volume), "In sales volume"),
+                 (money_short(volume / len(s)), "Average sale price"), (str(len({p["city"] for p in s})), "Cities served")]
+        return '<div class="pa-stats">' + "".join(
+            f'<div class="pa-stat"><strong>{v}</strong><span>{k}</span></div>' for v, k in items) + "</div>"
+    if part == "active_feature":
+        homes = active()
+        if not homes:
+            return '<p class="muted">No active listings right now. New listings are on the way.</p>'
+        out = []
+        for p in homes:
+            specs = " · ".join(x for x in [f'{p["beds"]} bd' if p.get("beds") else "", f'{p["baths"]} ba' if p.get("baths") else "",
+                                           f'{p["sqft"]:,} sq ft' if isinstance(p.get("sqft"), int) else ""] if x)
+            photo = (f'<img src="{esc(p["image"])}" alt="{esc(p["address"])}, {esc(p["city"])}">' if p.get("image")
+                     else f'<span class="pa-ph">{icon("home")}</span>')
+            link = p.get("link")
+            ext = ' target="_blank" rel="noopener"' if str(link or "").startswith("http") else ""
+            btns = (f'<a class="btn" href="{esc(link)}"{ext}>View photos &amp; details {icon("arrow")}</a>' if link else "") + \
+                   '<a class="btn btn-outline" href="contact.html?intent=buy">Ask about this home</a>'
+            note = f'<div class="pa-note">{esc(p["note"])}</div>' if p.get("note") else ""
+            by = "Listed by Amy" if p.get("side") == "Seller" else "Represented buyer"
+            media = f'<a class="pa-feature-img" href="{esc(link)}"{ext}>{photo}</a>' if link else f'<div class="pa-feature-img">{photo}</div>'
+            out.append(f'''<article class="pa-feature reveal">
+      {media}
+      <div class="pa-feature-body">
+        <div class="pa-tags"><span class="pa-pill">{esc(p.get("status", "For Sale"))}</span><span>{by}</span></div>
+        <div class="pa-feature-price">{money(p["price"])}</div>
+        <h3>{esc(p["address"])}</h3>
+        <div>{esc(p["city"])}, CA · {specs}</div>
+        {note}
+        <div class="pa-btns">{btns}</div>
+      </div>
+    </article>''')
+        return "\n".join(out)
+    if part == "sold_grid":
+        homes = sold()
+        def area(c): return c if c in ("Davis", "Woodland") else "Sacramento area"
+        chips = [("all", f"All {len(homes)}")] + [(a, a) for a in ("Davis", "Woodland", "Sacramento area")] + \
+                [("Buyer", "Bought"), ("Seller", "Sold")]
+        chip_html = "".join(f'<button type="button" class="pa-chip{" on" if k == "all" else ""}" data-f="{esc(k)}">{esc(l)}</button>' for k, l in chips)
+        cards = []
+        for i, p in enumerate(homes):
+            specs = " · ".join(x for x in [p.get("type", ""), f'{p["beds"]} bd' if p.get("beds") else "",
+                                           f'{p["baths"]} ba' if p.get("baths") else "",
+                                           f'{p["sqft"]:,} sq ft' if isinstance(p.get("sqft"), int) else ""] if x)
+            side = {"Buyer": "Represented buyer", "Seller": "Represented seller"}.get(p.get("side"), "Represented buyer & seller")
+            photo = (f'<img src="{esc(p["image"])}" alt="{esc(p["address"])}, {esc(p["city"])}" loading="lazy">' if p.get("image")
+                     else f'<span class="pa-ph">{icon("home")}</span>')
+            tag = f'<span class="pa-tag-dark">{esc(p["note"])}</span>' if p.get("note") else ""
+            cards.append(f'''    <article class="pa-card{" pa-more" if i >= 9 else ""}" data-area="{esc(area(p["city"]))}" data-side="{esc(p.get("side", ""))}">
+      <div class="pa-card-img">{photo}{tag}<span class="pa-tag-light">Sold</span></div>
+      <div class="pa-card-body">
+        <div class="pa-card-price">{money(p["price"])}</div>
+        <div class="pa-card-addr">{esc(p["address"])}</div>
+        <div class="pa-card-city">{esc(p["city"])}, CA{(" · " + specs) if specs else ""}</div>
+        <div class="pa-card-side">{side}</div>
+      </div>
+    </article>''')
+        more = f'<div class="pa-showall"><button type="button" class="btn btn-outline" id="pa-showall">Show all {len(homes)} homes</button></div>' if len(homes) > 9 else ""
+        return f'''<div class="pa-chips" role="group" aria-label="Filter sales">{chip_html}</div>
+  </div>
+  <div class="pa-grid" id="pa-grid">
+{chr(10).join(cards)}
+  </div>
+  {more}
+  <script>
+  (function () {{
+    var grid = document.getElementById('pa-grid'), cards = grid.querySelectorAll('.pa-card'), btn = document.getElementById('pa-showall');
+    if (btn) btn.onclick = function () {{ grid.classList.add('show-all'); btn.parentNode.remove(); }};
+    document.querySelectorAll('.pa-chip').forEach(function (c) {{
+      c.onclick = function () {{
+        document.querySelectorAll('.pa-chip').forEach(function (x) {{ x.classList.toggle('on', x === c); }});
+        var f = c.getAttribute('data-f');
+        if (f !== 'all') {{ grid.classList.add('show-all'); if (btn && btn.parentNode) btn.parentNode.remove(); }}
+        cards.forEach(function (k) {{
+          var ok = f === 'all' || k.getAttribute('data-area') === f || k.getAttribute('data-side') === f;
+          k.hidden = !ok;
+        }});
+      }};
+    }});
+  }}());
+  </script>
+  <div>'''
     homes = active() if part == "active" else sold()
     if not homes:
         return f'''<div class="empty-state reveal">

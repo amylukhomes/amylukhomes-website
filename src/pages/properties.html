@@ -3,49 +3,39 @@ title: Properties — Active Listings & Sold Homes | Amy Luk Homes
 description: Active listings and homes Davis REALTOR® Amy Luk has helped clients buy and sell across Davis, Woodland and the greater Sacramento area.
 nav: properties
 -->
-<section class="page-hero">
-  <div class="wrap">
+<section class="pa-hero">
+  <div class="wrap pa-hero-grid">
     <div class="reveal">
       <div class="eyebrow">Properties</div>
       <h1>Recent listings and sales</h1>
       <p class="lede">Current listings and recent sales across Davis, Woodland, and the greater Sacramento area.</p>
     </div>
+    <div class="reveal">{{portfolio:stat_cards}}</div>
   </div>
 </section>
 
-<section class="section-tight" style="padding-top:0">
+<section class="pa-section" id="active">
   <div class="wrap">
-    {{portfolio:stats}}
+    <div class="eyebrow reveal">On the market now</div>
+    {{portfolio:active_feature}}
   </div>
 </section>
 
-<section class="section-tight" id="active" style="padding-top:0">
+<section class="pa-section" id="sold">
   <div class="wrap">
-    <div class="section-head reveal">
-      <div class="eyebrow">Active listings</div>
-      <h2>On the market now</h2>
+    <div class="pa-sold-head">
+      <div class="reveal"><div class="eyebrow">Sold</div><h2>Recent sales</h2></div>
+      {{portfolio:sold_grid}}
     </div>
-    {{portfolio:active}}
   </div>
 </section>
 
-<section class="section bg-sand" id="sold">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div class="eyebrow">Sold</div>
-      <h2>Recent sales</h2>
-      <p>Homes where I represented the buyer, the seller, or both.</p>
-    </div>
-    {{portfolio:sold}}
-  </div>
-</section>
-
-<section class="section">
+<section class="section bg-sand">
   <div class="wrap cta-simple reveal">
     <div>
       <h2>Thinking about buying or selling?</h2>
       <p>I’m happy to walk you through recent sales in any neighborhood you’re curious about.</p>
     </div>
-    <a class="btn btn-gold" href="contact.html">Connect with Amy {{icon:arrow}}</a>
+    <a class="btn" href="contact.html">Connect with Amy {{icon:arrow}}</a>
   </div>
 </section>
