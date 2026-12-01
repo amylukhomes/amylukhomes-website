@@ -936,3 +936,15 @@ a.pa-feature-img:hover img { transform: scale(1.04); }
 .pa-note { margin-top: 14px; padding: 10px 14px; font-size: 15px; }
 .pa-btns { margin-top: 18px; gap: 10px; }
 .pa-btns .btn { padding: 11px 18px; font-size: 15px; }
+/* Featured listing: smaller still */
+.pa-feature { max-width: 780px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.pa-feature-img { min-height: 260px; }
+.pa-feature-body { padding: 22px 26px; }
+.pa-tags { font-size: 13px; }
+.pa-pill { font-size: 10px; padding: 6px 12px; }
+.pa-feature-price { font-size: 28px; margin-top: 10px; }
+.pa-feature h3 { font-size: 16px; margin: 4px 0 2px; }
+.pa-feature-body > div { font-size: 15px; }
+.pa-note { margin-top: 12px; padding: 8px 12px; font-size: 14px; }
+.pa-btns { margin-top: 14px; gap: 8px; }
+.pa-btns .btn { padding: 9px 16px; font-size: 14px; }

@@ -373,8 +373,7 @@ def portfolio(part):
     if part == "sold_grid":
         homes = sold()
         def area(c): return c if c in ("Davis", "Woodland") else "Sacramento area"
-        chips = [("all", f"All {len(homes)}")] + [(a, a) for a in ("Davis", "Woodland", "Sacramento area")] + \
-                [("Buyer", "Bought"), ("Seller", "Sold")]
+        chips = [("all", f"All {len(homes)}")] + [(a, a) for a in ("Davis", "Woodland", "Sacramento area")]
         chip_html = "".join(f'<button type="button" class="pa-chip{" on" if k == "all" else ""}" data-f="{esc(k)}">{esc(l)}</button>' for k, l in chips)
         cards = []
         for i, p in enumerate(homes):
