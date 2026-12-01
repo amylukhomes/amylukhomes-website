@@ -1130,3 +1130,12 @@ a.pa-feature-img:hover img { transform: scale(1.04); }
   .ct-split { grid-template-columns: 1fr; }
   .ct-left { justify-content: flex-start; }
 }
+
+/* Buy page: gold reviews band, smaller text */
+.buy-quotes-band { background: #e6cfae; padding: clamp(48px, 6vw, 72px) 0; }
+.buy-quotes-band .review-stars { color: var(--gold-deep); }
+.buy-quotes-band .buy-quotes blockquote { color: var(--ink); font-size: clamp(1.05rem, 1.6vw, 1.25rem); margin-top: 10px; }
+.buy-quotes-band .buy-quotes figcaption { color: var(--gold-deep); font-size: 14px; margin-top: 12px; }
+
+/* Contact: Bray living room photo */
+.ct-right { background: linear-gradient(rgba(32,27,23,.5), rgba(32,27,23,.5)), url("assets/listings/bray/08.webp") center 50%/cover no-repeat, var(--espresso); }
