@@ -839,3 +839,4 @@ form.sent + .form-success { display: block; }
   .lp-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lp-highlights, .lp-details { grid-template-columns: 1fr; }
 }
+.lp-tags .pill { background: var(--gold-deep); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 7px 14px; border-radius: 99px; }
