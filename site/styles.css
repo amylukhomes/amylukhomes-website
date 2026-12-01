@@ -1008,3 +1008,6 @@ a.pa-feature-img:hover img { transform: scale(1.04); }
 .socials a { border-color: rgba(31,27,23,.2); color: var(--ink); }
 .socials a:hover { background: rgba(31,27,23,.06); border-color: rgba(31,27,23,.45); }
 .footer-bottom { border-top-color: rgba(31,27,23,.12); color: var(--muted); }
+
+/* Sell hero: living room photo, darkened */
+.sell-hero { background: linear-gradient(90deg, rgba(36,30,26,.88) 0%, rgba(36,30,26,.78) 55%, rgba(36,30,26,.68) 100%), url("assets/listings/bray/06.webp") center 55%/cover no-repeat, #3a312a; }
