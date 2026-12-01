@@ -1058,3 +1058,11 @@ a.pa-feature-img:hover img { transform: scale(1.04); }
 .about-quote blockquote { color: var(--ink); font-size: clamp(1.3rem, 2.2vw, 1.7rem); }
 .about-quote blockquote::before { font-size: 4.5rem; margin-bottom: 10px; }
 .about-quote figcaption { color: var(--gold-deep); margin-top: 16px; }
+
+/* About page: everything a bit smaller */
+@media (min-width: 900px) { .page-about main { zoom: .86; } }
+@media (max-width: 899px) {
+  .page-about h1 { font-size: 2.3rem; }
+  .page-about h2 { font-size: 1.7rem; }
+  .page-about .arch-portrait { max-width: 320px; }
+}
