@@ -569,7 +569,7 @@ def form(kind):
 # Layout
 # ---------------------------------------------------------------------------
 NAV = [
-    ("home", "Home", "index.html"),
+    ("home", "Home", "/"),
     ("about", "About", "about.html"),
     ("sell", "Sell", "sell.html"),
     ("buy", "Buy", "buy.html"),
@@ -597,7 +597,7 @@ def header(active):
     return f'''<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html" aria-label="{SITE["brand"]} — home"><img src="assets/logo.webp" alt="{SITE["brand"]}" width="480" height="507"></a>
+    <a class="brand" href="/" aria-label="{SITE["brand"]} — home"><img src="assets/logo.webp" alt="{SITE["brand"]}" width="480" height="507"></a>
     <nav class="nav" aria-label="Main">{links}</nav>
     <div class="header-cta">
       <a class="header-phone" href="tel:{SITE["phone_href"]}">{SITE["phone"]}</a>
