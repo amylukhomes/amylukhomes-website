@@ -107,6 +107,8 @@ TESTIMONIALS = [
     },
 ]
 
+AREA_LINKS = {"Davis": "living-in-davis.html", "Woodland": "living-in-woodland.html"}
+
 AREAS = [
     ("Davis", "Greenbelts, bike paths & UC Davis"),
     ("Woodland", "Historic downtown & tree-lined streets"),
@@ -254,7 +256,9 @@ def reviews(role="all"):
 
 def areas():
     return '<div class="areas">\n' + "\n".join(
-        f'    <div class="area reveal">{icon("pin")}<div><strong>{esc(n)}</strong><span>{esc(d)}</span></div></div>'
+        (f'    <a class="area area-link reveal" href="{AREA_LINKS[n]}">{icon("pin")}<div><strong>{esc(n)}</strong><span>{esc(d)}</span><em>Read the guide →</em></div></a>'
+         if n in AREA_LINKS else
+         f'    <div class="area reveal">{icon("pin")}<div><strong>{esc(n)}</strong><span>{esc(d)}</span></div></div>')
         for n, d in AREAS
     ) + "\n  </div>"
 
@@ -334,6 +338,19 @@ def portfolio(part):
       <div class="sale-mini-specs">{specs}</div>
     </article>''')
         return '<div class="sales-mini">\n' + "\n".join(cards) + "\n  </div>"
+    if part.startswith("sales_"):
+        city = part[len("sales_"):].replace("-", " ").title()
+        homes = sorted([p for p in sold() if p["city"] == city and p.get("image") and p["address"] != "Private sale"],
+                       key=lambda p: -p["price"])[:3]
+        cards = []
+        for p in homes:
+            specs = " · ".join(x for x in [f'{p["beds"]} bd' if p.get("beds") else "", f'{p["baths"]} ba' if p.get("baths") else "",
+                                           f'{p["sqft"]:,} sq ft' if isinstance(p.get("sqft"), int) else ""] if x)
+            cards.append(f'''<article class="pa-card">
+      <div class="pa-card-img"><img src="{esc(p["image"])}" alt="{esc(p["address"])}, {esc(p["city"])}" loading="lazy"><span class="pa-tag-light">Sold</span></div>
+      <div class="pa-card-body"><div class="pa-card-price">{money(p["price"])}</div><div class="pa-card-addr">{esc(p["address"])}</div><div class="pa-card-city">{specs}</div></div>
+    </article>''')
+        return '<div class="gd-sales">' + "\n".join(cards) + "</div>"
     if part == "stat_cards":
         s = sold()
         volume = sum(p["price"] for p in s)
@@ -557,6 +574,7 @@ NAV = [
     ("sell", "Sell", "sell.html"),
     ("buy", "Buy", "buy.html"),
     ("properties", "Properties", "properties.html"),
+    ("neighborhoods", "Neighborhoods", "neighborhoods.html"),
     ("reviews", "Reviews", "testimonials.html"),
     ("contact", "Contact", "contact.html"),
 ]
