@@ -574,7 +574,7 @@ NAV = [
     ("sell", "Sell", "sell.html"),
     ("buy", "Buy", "buy.html"),
     ("properties", "Properties", "properties.html"),
-    ("search", "Search Homes", "https://amy-luk.remax.com/index.php?showagent=1&amp;rtype=map"),
+    ("search", "Search Homes", "https://amy-luk.remax.com/"),
     ("neighborhoods", "Neighborhoods", "neighborhoods.html"),
     ("reviews", "Reviews", "testimonials.html"),
     ("contact", "Contact", "contact.html"),
