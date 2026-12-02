@@ -1218,3 +1218,11 @@ a.hood { text-decoration: none; color: inherit; }
   .gd-side { position: static; }
   .gd-sales { grid-template-columns: 1fr; }
 }
+
+.gd-market { margin-top: 14px; border: 1px solid var(--line); background: #fff; border-radius: 18px; padding: 20px 24px; }
+.gd-market-title { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-deep); }
+.gd-market-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 12px; }
+.gd-market-grid strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 26px; color: var(--ink); }
+.gd-market-grid span { font-size: 13px; color: var(--muted); }
+.gd-source { font-size: 12px; color: var(--muted); margin: 12px 0 0 !important; }
+@media (max-width: 600px) { .gd-market-grid { grid-template-columns: 1fr 1fr; } }
