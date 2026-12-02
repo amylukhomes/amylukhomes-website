@@ -681,7 +681,7 @@ def json_ld():
 
 def page(meta, body):
     slug = meta["slug"]
-    canonical = SITE["url"] + ("/" if slug == "index" else f"/{slug}.html")
+    canonical = SITE["url"] + ("/" if slug == "index" else f"/{slug}")
     body_class = meta.get("body_class", "")
     return f'''<!doctype html>
 <html lang="en">
@@ -752,16 +752,30 @@ def parse(path):
     return meta, raw[m.end():]
 
 
+LOCAL_HTML = re.compile(r'href="/?([a-z0-9-]+)\.html(#[^"]*)?"')
+
+
+def clean_links(html, slugs):
+    """Point internal links at /about instead of about.html (GitHub Pages serves both)."""
+    def sub(m):
+        name, frag = m.group(1), m.group(2) or ""
+        if name not in slugs:
+            return m.group(0)
+        return f'href="{"/" if name == "index" else name}{frag}"'
+    return LOCAL_HTML.sub(sub, html)
+
+
 def main():
     built = []
+    slugs = {p.stem for p in SRC.glob("*.html")}
     for path in sorted(SRC.glob("*.html")):
         meta, body = parse(path)
         out = OUT / f"{meta['slug']}.html"
-        out.write_text(page(meta, render_tokens(body)), encoding="utf-8")
+        out.write_text(clean_links(page(meta, render_tokens(body)), slugs), encoding="utf-8")
         built.append(meta["slug"])
     pages = [s for s in built if s != "404"]
     urls = "\n".join(
-        f"  <url><loc>{SITE['url']}{'/' if s == 'index' else '/' + s + '.html'}</loc></url>" for s in pages
+        f"  <url><loc>{SITE['url']}{'/' if s == 'index' else '/' + s}</loc></url>" for s in pages
     )
     (OUT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n'
