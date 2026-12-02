@@ -1265,5 +1265,5 @@ a.hood { text-decoration: none; color: inherit; }
 /* RE/MAX home search (embedded): full width; taller when its fields stack on narrow screens */
 .idx-section h2 { margin: 0 0 8px; }
 .idx-search { margin-top: 16px; container-type: inline-size; }
-.idx-search iframe { display: block; width: 100%; height: 680px; border: 0; }
-@container (min-width: 768px) { .idx-search iframe { height: 270px; } }
+.idx-search iframe { display: block; width: 100%; height: 720px; border: 0; }
+@container (min-width: 768px) { .idx-search iframe { height: 340px; } }
