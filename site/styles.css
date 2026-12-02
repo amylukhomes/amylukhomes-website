@@ -596,7 +596,7 @@ form.sent + .form-success { display: block; }
 .buy-hero-photos { position: relative; height: clamp(420px, 46vw, 600px); }
 .buy-hero-photos img { position: absolute; object-fit: cover; border-radius: 24px; }
 .buy-hero-photos .ph-main { right: 0; top: 0; width: 78%; height: 80%; }
-.buy-hero-photos .ph-small { left: 0; bottom: 0; width: 52%; height: 50%; border: 8px solid var(--cream); object-position: center 60%; }
+.buy-hero-photos .ph-small { left: 0; bottom: 0; width: 42%; height: 40%; border: 8px solid var(--cream); object-position: center 60%; }
 .buy-badge { position: absolute; right: 24px; bottom: 40px; background: #fff; border-radius: 18px; padding: 16px 20px; box-shadow: var(--shadow-lg); font-size: .9rem; }
 .buy-badge strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.5rem; color: var(--ink); }
 .buy-badge strong span { color: var(--gold); font-size: 1rem; }
