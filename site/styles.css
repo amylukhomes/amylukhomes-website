@@ -1260,3 +1260,4 @@ a.hood { text-decoration: none; color: inherit; }
 .mu-cta span { font-size: 14px; color: #ece6dc; }
 .mu-cta .btn { background: #fff; color: var(--ink); }
 @media (max-width: 760px) { .mu-cards, .mu-tips { grid-template-columns: 1fr; } }
+.mu-cards { margin-inline: auto; }
