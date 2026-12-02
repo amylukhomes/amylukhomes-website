@@ -1226,3 +1226,37 @@ a.hood { text-decoration: none; color: inherit; }
 .gd-market-grid span { font-size: 13px; color: var(--muted); }
 .gd-source { font-size: 12px; color: var(--muted); margin: 12px 0 0 !important; }
 @media (max-width: 600px) { .gd-market-grid { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Market updates ---------- */
+.nh-updates { padding: 0 0 clamp(56px, 7vw, 80px); }
+.nh-updates h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3vw, 36px); color: var(--ink); margin: 12px 0 20px; }
+.nh-update { display: grid; gap: 6px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 22px 26px; text-decoration: none; color: inherit; transition: border-color .3s; }
+.nh-update:hover { border-color: var(--gold); }
+.nh-update-date { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-deep); }
+.nh-update strong { font-family: var(--serif); font-weight: 400; font-size: 24px; color: var(--ink); }
+.gd-source a { color: var(--gold-deep); font-weight: 600; }
+.mu-narrow { max-width: 820px; }
+.mu-hero { padding: clamp(36px, 5vw, 56px) 0 0; }
+.mu-hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4.4vw, 50px); line-height: 1.1; color: var(--ink); margin: 14px 0; }
+.mu-by { display: flex; gap: 12px; align-items: center; margin-top: 18px; font-size: 14px; color: var(--muted); }
+.mu-by img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: center 22%; }
+.mu-cards-wrap { padding: 32px 0 0; }
+.mu-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 1040px; }
+.mu-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 24px 26px; }
+.mu-card h2 { font-family: var(--serif); font-weight: 400; font-size: 28px; color: var(--ink); margin: 0 0 14px; }
+.mu-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; margin-bottom: 18px; }
+.mu-stats strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 24px; color: var(--ink); }
+.mu-stats span { font-size: 13px; color: var(--muted); }
+.mu-body { padding: 36px 0 clamp(56px, 7vw, 80px); }
+.mu-body h2 { font-family: var(--serif); font-weight: 400; font-size: 28px; color: var(--ink); margin: 0 0 12px; }
+.mu-body p { margin: 0 0 12px; }
+.mu-tips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 26px 0; }
+.mu-tip { background: var(--sand); border-radius: 18px; padding: 22px; }
+.mu-tip-gold { background: #e6cfae; }
+.mu-tip h3 { font-family: var(--serif); font-weight: 400; font-size: 21px; color: var(--ink); margin: 0 0 8px; }
+.mu-tip p { font-size: 15px; margin: 0; }
+.mu-cta { background: #5b564e; color: #fff; border-radius: 20px; padding: 24px 28px; display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+.mu-cta strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 22px; }
+.mu-cta span { font-size: 14px; color: #ece6dc; }
+.mu-cta .btn { background: #fff; color: var(--ink); }
+@media (max-width: 760px) { .mu-cards, .mu-tips { grid-template-columns: 1fr; } }
