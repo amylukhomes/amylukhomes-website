@@ -195,8 +195,8 @@ h3 { font-size: clamp(1.35rem, 2vw, 1.6rem); }
 .menu-open .site-header .menu-toggle span { background: var(--ink) !important; }
 body.menu-open { overflow: hidden; }
 
-@media (max-width: 1080px) { .header-phone { display: none; } }
-@media (max-width: 920px) {
+@media (max-width: 1240px) { .header-phone { display: none; } }
+@media (max-width: 1100px) {
   :root { --header-h: 72px; }
   .nav, .header-cta .btn { display: none; }
   .menu-toggle { display: block; }
@@ -1261,3 +1261,9 @@ a.hood { text-decoration: none; color: inherit; }
 .mu-cta .btn { background: #fff; color: var(--ink); }
 @media (max-width: 760px) { .mu-cards, .mu-tips { grid-template-columns: 1fr; } }
 .mu-cards { margin-inline: auto; }
+
+/* RE/MAX home search (embedded): full width; taller when its fields stack on narrow screens */
+.idx-section h2 { margin: 0 0 8px; }
+.idx-search { margin-top: 16px; container-type: inline-size; }
+.idx-search iframe { display: block; width: 100%; height: 680px; border: 0; }
+@container (min-width: 768px) { .idx-search iframe { height: 270px; } }

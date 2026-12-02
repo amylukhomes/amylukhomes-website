@@ -574,6 +574,7 @@ NAV = [
     ("sell", "Sell", "sell.html"),
     ("buy", "Buy", "buy.html"),
     ("properties", "Properties", "properties.html"),
+    ("search", "Search Homes", "https://amy-luk.remax.com/index.php?showagent=1&amp;rtype=map"),
     ("neighborhoods", "Neighborhoods", "neighborhoods.html"),
     ("reviews", "Reviews", "testimonials.html"),
     ("contact", "Contact", "contact.html"),
@@ -584,10 +585,15 @@ def nav_items():
     return NAV
 
 
+def ext(h):
+    # External menu links (e.g. the RE/MAX home search) open in a new tab
+    return ' target="_blank" rel="noopener"' if h.startswith("http") else ""
+
+
 def header(active):
     cur = lambda k: ' aria-current="page"' if k == active else ""
-    links = "".join(f'<a href="{h}"{cur(k)}>{l}</a>' for k, l, h in nav_items())
-    mlinks = "".join(f'<a class="m-link" href="{h}"{cur(k)}>{l}</a>' for k, l, h in nav_items())
+    links = "".join(f'<a href="{h}"{cur(k)}{ext(h)}>{l}</a>' for k, l, h in nav_items())
+    mlinks = "".join(f'<a class="m-link" href="{h}"{cur(k)}{ext(h)}>{l}</a>' for k, l, h in nav_items())
     return f'''<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
@@ -610,7 +616,7 @@ def header(active):
 
 
 def footer():
-    explore = "".join(f'<li><a href="{h}">{l}</a></li>' for k, l, h in nav_items() if k != "home")
+    explore = "".join(f'<li><a href="{h}">{l}</a></li>' for k, l, h in nav_items() if k != "home" and not h.startswith("http"))
     area_list = "".join(f"<li>{esc(n)}</li>" for n, _ in AREAS)
     year = date.today().year
     return f'''<footer class="site-footer">
