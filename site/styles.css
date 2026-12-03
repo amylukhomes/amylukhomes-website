@@ -1322,3 +1322,26 @@ a.hood { text-decoration: none; color: inherit; }
 }
 .lg-tabs a:hover { border-color: var(--gold); color: var(--gold-deep); }
 .lg-tabs a[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+/* Local Eats */
+.le-section { padding: 8px 0 72px; }
+.le-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 28px; }
+.le-card { display: flex; flex-direction: column; }
+.le-cover { position: relative; display: block; aspect-ratio: 6 / 5; border-radius: 16px; overflow: hidden; background: var(--sand); }
+.le-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.le-card:hover .le-cover img { transform: scale(1.03); }
+.le-play { position: absolute; left: 14px; bottom: 14px; width: 40px; height: 40px; border-radius: 50%; background: rgba(251,249,246,.92); box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+.le-play::after { content: ""; position: absolute; left: 16px; top: 12px; border-left: 11px solid var(--ink); border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+.le-body { padding: 18px 2px 0; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.le-meta { font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-deep); }
+.le-body h2 { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; margin: 0; color: var(--ink); }
+.le-body p { margin: 0; font-size: .95rem; line-height: 1.6; color: var(--muted); }
+.le-body p.le-order { color: var(--ink); padding-top: 4px; }
+.le-guide { font-size: .88rem; color: var(--gold-deep); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(125,94,62,.35); }
+.le-watch { margin-top: auto; padding-top: 10px; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: .92rem; color: var(--ink); text-decoration: none; }
+.le-watch svg { width: 16px; height: 16px; }
+.le-watch:hover { color: var(--gold-deep); }
+.le-cta-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.le-cta-btns .btn svg { width: 18px; height: 18px; }
+@media (max-width: 900px) { .le-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .le-grid { grid-template-columns: 1fr; } }

@@ -596,6 +596,7 @@ SUBNAV = {
         ("neighborhoods", "Neighborhoods", "neighborhoods.html"),
         ("market-updates", "Market Updates", "market-updates.html"),
         ("articles", "Articles", "articles.html"),
+        ("local-eats", "Local Eats", "local-eats.html"),
     ],
 }
 
