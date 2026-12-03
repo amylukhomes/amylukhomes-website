@@ -1286,3 +1286,6 @@ a.hood { text-decoration: none; color: inherit; }
 .vs-links{display:flex;flex-wrap:wrap;gap:22px;margin-top:22px}
 .nh-articles{padding:0 0 56px}
 .nh-articles h2{margin-bottom:14px}
+.vs-quote{margin:30px 0 22px;padding:24px 26px;background:#f4eee6;border-left:3px solid #b08d63;border-radius:12px}
+.vs-quote blockquote{margin:0;font-family:"Prata",serif;font-size:18px;line-height:1.55;color:#1f1b17}
+.vs-quote figcaption{margin-top:10px;font-size:13px;color:#5b564e;font-weight:600}
