@@ -1275,3 +1275,14 @@ a.hood { text-decoration: none; color: inherit; }
   .idx-mobile { display: block; }
   .idx-mobile p { color: var(--muted); margin: 0 0 20px; }
 }
+
+/* Davis vs Woodland comparison article */
+.vs-table-wrap{overflow-x:auto;margin:6px 0 10px;border:1px solid #e8dfd2;border-radius:14px;background:#fff}
+.vs-table{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
+.vs-table th,.vs-table td{padding:13px 16px;text-align:left;border-bottom:1px solid #f0e9df;vertical-align:top}
+.vs-table thead th{font-family:"Prata",serif;font-weight:400;font-size:17px;background:#f4eee6;color:#1f1b17}
+.vs-table tbody th{font-weight:600;color:#5b564e;width:34%}
+.vs-table tbody tr:last-child th,.vs-table tbody tr:last-child td{border-bottom:0}
+.vs-links{display:flex;flex-wrap:wrap;gap:22px;margin-top:22px}
+.nh-articles{padding:0 0 56px}
+.nh-articles h2{margin-bottom:14px}
