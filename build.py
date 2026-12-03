@@ -575,7 +575,7 @@ NAV = [
     ("buy", "Buy", "buy.html"),
     ("properties", "Properties", "properties.html"),
     ("search", "Search Homes", "https://amy-luk.remax.com/"),
-    ("neighborhoods", "Neighborhoods", "neighborhoods.html"),
+    ("neighborhoods", "Local Guide", "neighborhoods.html"),
     ("reviews", "Reviews", "testimonials.html"),
     ("contact", "Contact", "contact.html"),
 ]
@@ -590,10 +590,45 @@ def ext(h):
     return ' target="_blank" rel="noopener"' if h.startswith("http") else ""
 
 
+# Menu items that open a dropdown (and get sub-tabs on their pages)
+SUBNAV = {
+    "neighborhoods": [
+        ("neighborhoods", "Neighborhoods", "neighborhoods.html"),
+        ("market-updates", "Market Updates", "market-updates.html"),
+        ("articles", "Articles", "articles.html"),
+    ],
+}
+
+
+def guide_tabs(active):
+    """Sub-tabs shown at the top of the Local Guide pages."""
+    on = ' aria-current="page"'
+    tabs = "".join(
+        f'<a href="{h}"{on if k == active else ""}>{l}</a>'
+        for k, l, h in SUBNAV["neighborhoods"]
+    )
+    return f'<nav class="lg-tabs" aria-label="Local Guide sections">{tabs}</nav>'
+
+
 def header(active):
     cur = lambda k: ' aria-current="page"' if k == active else ""
-    links = "".join(f'<a href="{h}"{cur(k)}{ext(h)}>{l}</a>' for k, l, h in nav_items())
-    mlinks = "".join(f'<a class="m-link" href="{h}"{cur(k)}{ext(h)}>{l}</a>' for k, l, h in nav_items())
+
+    def desk(k, l, h):
+        a = f'<a href="{h}"{cur(k)}{ext(h)}>{l}</a>'
+        if k not in SUBNAV:
+            return a
+        subs = "".join(f'<a href="{sh}">{sl}</a>' for _, sl, sh in SUBNAV[k])
+        return f'<div class="nav-dd">{a}<div class="nav-dd-menu">{subs}</div></div>'
+
+    def mob(k, l, h):
+        a = f'<a class="m-link" href="{h}"{cur(k)}{ext(h)}>{l}</a>'
+        if k not in SUBNAV:
+            return a
+        subs = "".join(f'<a class="m-sub" href="{sh}">{sl}</a>' for _, sl, sh in SUBNAV[k])
+        return a + f'<div class="m-subs">{subs}</div>'
+
+    links = "".join(desk(k, l, h) for k, l, h in nav_items())
+    mlinks = "".join(mob(k, l, h) for k, l, h in nav_items())
     return f'''<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
@@ -737,6 +772,7 @@ def render_tokens(text):
         if key == "portfolio": return portfolio(arg)
         if key == "sold_count": return str(HOMES_SOLD or len(sold()))
         if key == "form": return form(arg)
+        if key == "guidetabs": return guide_tabs(arg)
         if key in SITE: return esc(str(SITE[key]))
         raise KeyError(f"Unknown token {m.group(0)}")
     return TOKEN.sub(sub, text)
