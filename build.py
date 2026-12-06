@@ -134,7 +134,7 @@ HOMES_SOLD = 0
 
 PROPERTIES = [
     # Active
-    {"status": "For Sale", "address": "1254 Bray Dr", "city": "Woodland", "price": 625000, "beds": 3, "baths": 2, "sqft": 1587, "side": "Seller", "note": "Open house Sat, Dec 5 · 1–3pm", "link": "1254-bray-dr.html", "image": "assets/listings/bray/38.webp"},
+    {"status": "For Sale", "address": "1254 Bray Dr", "city": "Woodland", "price": 625000, "beds": 3, "baths": 2, "sqft": 1587, "side": "Seller", "link": "1254-bray-dr.html", "image": "assets/listings/bray/38.webp"},
     # Sold
     {"status": "Sold", "address": "1661 Spring St #433", "city": "Davis", "price": 605000, "beds": 2, "baths": 2, "sqft": 1431, "side": "Buyer", "image": "assets/listings/sold/spring.webp"},
     {"status": "Sold", "address": "633 Fourness Dr", "city": "West Sacramento", "price": 405000, "beds": 3, "baths": 2, "sqft": 1264, "side": "Buyer", "image": "assets/listings/sold/fourness.webp"},
